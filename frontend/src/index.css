@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #172826;
+  --color-forest: #14322e;
+  --color-paper: #f5f3ed;
+  --color-brand: #176253;
+  --color-mint: #afe2ca;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    scroll-padding-top: var(--header-height, 5rem);
+  }
+
+  body {
+    overflow-x: clip;
+    @apply bg-paper font-sans text-ink antialiased selection:bg-mint/60 selection:text-ink;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-sticky-layer {
+  position: relative;
+  z-index: 10;
+}
+
+.sticky-stack-layer {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  .hero-sticky-layer[data-sticky-enabled="true"],
+  .sticky-stack-layer[data-sticky-enabled="true"] {
+    position: sticky;
+    top: var(--sticky-top, var(--header-height, 5rem));
+  }
+}
+
+/* Visually hidden utility for skip links and screen-reader-only text */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Keyframes (compositor-only: transform & opacity) */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scroll-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes scroll-reveal-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-56px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scroll-reveal-right {
+  from {
+    opacity: 0;
+    transform: translate3d(56px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scroll-horizontal-left {
+  from {
+    transform: translate3d(6%, 0, 0);
+  }
+  to {
+    transform: translate3d(-6%, 0, 0);
+  }
+}
+
+@keyframes scroll-horizontal-right {
+  from {
+    transform: translate3d(-6%, 0, 0);
+  }
+  to {
+    transform: translate3d(6%, 0, 0);
+  }
+}
+
+@keyframes carousel-focus-scale {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.75;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes studio-depth-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes cta-expand-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.06);
+  }
+}
+
+@keyframes ambient-drift-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.08);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes subtle-pulse-ring {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes hero-media-drift {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+/* Motion only enabled when the user has not requested reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-media-drift {
+    animation: hero-media-drift 22s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .hero-enter {
+    animation: hero-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-enter-delay-1 {
+    animation: hero-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+  }
+
+  .hero-enter-delay-2 {
+    animation: hero-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+
+  .bg-drift-slow {
+    animation: ambient-drift 16s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .bg-drift-reverse {
+    animation: ambient-drift-reverse 20s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .pulse-ring-soft {
+    animation: subtle-pulse-ring 6s ease-in-out infinite;
+  }
+
+  .marquee-track {
+    animation: marquee-scroll 34s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-track[data-paused="true"],
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Progressive enhancement: native CSS Scroll-Driven Animations */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-on-scroll {
+      animation: scroll-reveal-up auto cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+
+    .reveal-from-left {
+      animation: scroll-reveal-left auto cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+
+    .reveal-from-right {
+      animation: scroll-reveal-right auto cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+
+    .scroll-shift-left {
+      animation: scroll-horizontal-left auto linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .scroll-shift-right {
+      animation: scroll-horizontal-right auto linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .campaign-slide {
+      animation: carousel-focus-scale auto linear both;
+      animation-timeline: view(inline);
+    }
+
+    .parallax-media {
+      animation: studio-depth-zoom auto linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 85%;
+    }
+
+    .reveal-scale-up {
+      animation: cta-expand-in auto cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+
+  /* Fallback for browsers without scroll-driven animation-timeline */
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-on-scroll[data-reveal="pending"] {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+    }
+
+    .reveal-scale-up[data-reveal="pending"] {
+      opacity: 0;
+      transform: scale(0.95) translate3d(0, 18px, 0);
+    }
+
+    .reveal-from-left[data-reveal="pending"] {
+      opacity: 0;
+      transform: translate3d(-44px, 0, 0);
+    }
+
+    .reveal-from-right[data-reveal="pending"] {
+      opacity: 0;
+      transform: translate3d(44px, 0, 0);
+    }
+
+    .reveal-on-scroll[data-reveal="visible"],
+    .reveal-scale-up[data-reveal="visible"],
+    .reveal-from-left[data-reveal="visible"],
+    .reveal-from-right[data-reveal="visible"] {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+}
+
+/* Subtle architectural grid overlays */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(175 226 202 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(175 226 202 / 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(23 40 38 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(23 40 38 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
