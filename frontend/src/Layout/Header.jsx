@@ -19,7 +19,7 @@ const allMobileLinks = [
 ]
 
 const desktopLinkClasses = ({ isActive }) =>
-  `relative rounded-sm py-0.5 text-[13px] font-medium tracking-[0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${
+  `relative whitespace-nowrap rounded-sm py-0.5 text-[13px] font-medium tracking-[0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${
     isActive
       ? 'text-ink after:scale-x-100'
       : 'text-ink/70 hover:text-ink after:scale-x-0 hover:after:scale-x-100'
@@ -37,16 +37,22 @@ const Header = () => {
   useEffect(() => {
     const syncHeaderMetrics = () => {
       const headerEl = headerRef.current
+
       if (headerEl) {
         const headerHeight = headerEl.getBoundingClientRect().height
-        document.documentElement.style.setProperty('--header-height', `${headerHeight}px`)
+        document.documentElement.style.setProperty(
+          '--header-height',
+          `${headerHeight}px`,
+        )
       }
+
       setScrolled(window.scrollY > 12)
     }
 
     syncHeaderMetrics()
     window.addEventListener('scroll', syncHeaderMetrics, { passive: true })
     window.addEventListener('resize', syncHeaderMetrics, { passive: true })
+
     return () => {
       window.removeEventListener('scroll', syncHeaderMetrics)
       window.removeEventListener('resize', syncHeaderMetrics)
@@ -61,8 +67,11 @@ const Header = () => {
   }
 
   return (
-    /* Keep <header> free of backdrop-filter/transform so fixed mobile drawer fills 100dvh */
-    <header ref={headerRef} onKeyDown={handleKeyDown} className="sticky top-0 z-50">
+    <header
+      ref={headerRef}
+      onKeyDown={handleKeyDown}
+      className="sticky top-0 z-50 w-full"
+    >
       <a
         href="#main-content"
         className="visually-hidden fixed top-2.5 left-4 z-[60] rounded-full bg-ink px-4 py-2 text-xs font-semibold text-paper shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
@@ -70,15 +79,13 @@ const Header = () => {
         Skip to main content
       </a>
 
-      {/* Slim Editorial Paper Header Bar */}
       <div
-        className={`relative z-50 bg-paper/95 text-ink backdrop-blur-md transition-shadow duration-200 motion-reduce:transition-none ${
+        className={`relative z-50 bg-paper/85 text-ink backdrop-blur-md transition-shadow duration-200 motion-reduce:transition-none ${
           scrolled ? 'shadow-[0_10px_30px_-20px_rgba(23,40,38,0.28)]' : ''
         }`}
       >
-        <div className="mx-auto max-w-7xl px-5 py-1.5 sm:px-8">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center border-y border-ink/20 py-2">
-            {/* Center Brand Wordmark */}
+        <div className="w-full px-4 py-1.5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center border-y border-ink/20 py-2">
             <Link
               to="/"
               onClick={closeMenu}
@@ -90,29 +97,34 @@ const Header = () => {
                   .
                 </span>
               </span>
+
               <span className="mt-1 block text-[8.5px] font-medium tracking-[0.24em] text-ink/70 uppercase sm:text-[9px]">
                 PR &amp; Brand Studio
               </span>
             </Link>
 
-            {/* Primary Navigation Split Around Center Brand */}
             <nav aria-label="Primary" className="hidden md:contents">
-              <div className="col-start-1 row-start-1 flex items-center justify-end gap-9 pr-10 lg:gap-14 lg:pr-16">
+              <div className="col-start-1 row-start-1 flex items-center justify-evenly gap-4 pr-4 lg:pr-8">
                 {leftLinks.map(({ label, to }) => (
-                  <NavLink key={to} to={to} end={to === '/'} className={desktopLinkClasses}>
+                  <NavLink
+                    key={to}
+                    to={to}
+                    end={to === '/'}
+                    className={desktopLinkClasses}
+                  >
                     {label}
                   </NavLink>
                 ))}
               </div>
 
-              <div className="col-start-3 row-start-1 flex items-center justify-start gap-8 pl-10 lg:gap-12 lg:pl-16">
+              <div className="col-start-3 row-start-1 flex items-center justify-evenly gap-3 pl-4 lg:pl-8">
                 {rightLinks.map(({ label, to }) => (
                   <NavLink key={to} to={to} className={desktopLinkClasses}>
                     {label}
                   </NavLink>
                 ))}
 
-                <span aria-hidden="true" className="h-4 w-px bg-ink/20" />
+                <span aria-hidden="true" className="h-4 w-px shrink-0 bg-ink/20" />
 
                 <NavLink to="/contact" className={desktopLinkClasses}>
                   Contact
@@ -120,7 +132,6 @@ const Header = () => {
               </div>
             </nav>
 
-            {/* Mobile Menu Trigger (right column on < md) */}
             <div className="col-start-3 row-start-1 flex justify-end md:hidden">
               <button
                 ref={menuButtonRef}
@@ -142,7 +153,6 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Full-Viewport Mobile Editorial Drawer */}
       <div
         id={menuId}
         inert={!menuOpen}
@@ -152,7 +162,10 @@ const Header = () => {
             : 'pointer-events-none -translate-y-3 opacity-0'
         }`}
       >
-        <nav aria-label="Mobile" className="divide-y divide-ink/12 border-y border-ink/12">
+        <nav
+          aria-label="Mobile"
+          className="divide-y divide-ink/12 border-y border-ink/12"
+        >
           {allMobileLinks.map(({ index, label, to }) => (
             <NavLink
               key={to}
@@ -182,6 +195,7 @@ const Header = () => {
             <span>Start a Conversation</span>
             <FiArrowUpRight aria-hidden="true" className="size-4" />
           </Link>
+
           <p className="text-center text-xs text-ink/55">
             Mumbai · Bengaluru · London · hello@veridianpr.com
           </p>
