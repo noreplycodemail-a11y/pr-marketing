@@ -2,28 +2,126 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi'
 import { Link, NavLink } from 'react-router-dom'
 
-const leftLinks = [
+const navLinks = [
   { index: '01', label: 'Home', to: '/' },
   { index: '02', label: 'Services', to: '/services' },
-]
-
-const rightLinks = [
   { index: '03', label: 'Our Work', to: '/work' },
   { index: '04', label: 'About', to: '/about' },
+  { index: '05', label: 'Contact Us', to: '/contact' },
 ]
 
-const allMobileLinks = [
-  ...leftLinks,
-  ...rightLinks,
-  { index: '05', label: 'Contact', to: '/contact' },
-]
+/**
+ * Playful page-specific vector emblem styled to match Veridian's editorial doodles.
+ */
+const NavActiveEmblem = ({ to, className = '' }) => {
+  switch (to) {
+    case '/':
+      return (
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" className={className}>
+          <path
+            d="M4.5 13.5L14 5L23.5 13.5V22.5C23.5 23.33 22.83 24 22 24H6C5.17 24 4.5 23.33 4.5 22.5V13.5Z"
+            fill="#AFE2CA"
+            stroke="#172826"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M11 24V16.5H17V24"
+            fill="#F5F3ED"
+            stroke="#172826"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <circle cx="22.5" cy="6.5" r="2" fill="#176253" />
+        </svg>
+      )
+
+    case '/services':
+      return (
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" className={className}>
+          <path
+            d="M14 3.5L16.7 11.3L24.5 14L16.7 16.7L14 24.5L11.3 16.7L3.5 14L11.3 11.3L14 3.5Z"
+            fill="#AFE2CA"
+            stroke="#172826"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <circle cx="22.5" cy="6" r="2.2" fill="#176253" />
+        </svg>
+      )
+
+    case '/work':
+      return (
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" className={className}>
+          <rect
+            x="4"
+            y="10"
+            width="20"
+            height="14"
+            rx="2.5"
+            fill="#F5F3ED"
+            stroke="#172826"
+            strokeWidth="2"
+          />
+          <path
+            d="M4 10L6.5 4.5L23.5 7.5L21 12.5"
+            fill="#AFE2CA"
+            stroke="#172826"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path d="M11.5 14.5L17.5 17.5L11.5 20.5V14.5Z" fill="#176253" />
+        </svg>
+      )
+
+    case '/about':
+      return (
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" className={className}>
+          <path
+            d="M14 4.5C9.86 4.5 6.5 7.86 6.5 12C6.5 14.62 7.84 16.93 9.88 18.28C10.35 18.59 10.65 19.1 10.65 19.66V21H17.35V19.66C17.35 19.1 17.65 18.59 18.12 18.28C20.16 16.93 21.5 14.62 21.5 12C21.5 7.86 18.14 4.5 14 4.5Z"
+            fill="#AFE2CA"
+            stroke="#172826"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M11.2 24H16.8"
+            stroke="#176253"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+          <circle cx="14" cy="11.5" r="2" fill="#172826" />
+        </svg>
+      )
+
+    case '/contact':
+    default:
+      return (
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" className={className}>
+          <path
+            d="M24 5L4 13.2L11.8 16.2L15 23.8L24 5Z"
+            fill="#AFE2CA"
+            stroke="#172826"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M24 5L11.8 16.2"
+            stroke="#176253"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+      )
+  }
+}
 
 const desktopLinkClasses = ({ isActive }) =>
-  `relative whitespace-nowrap rounded-sm py-0.5 text-[13px] font-medium tracking-[0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${
+  `relative inline-flex items-center whitespace-nowrap rounded-sm px-2.5 pt-3 pb-1.5 text-xs font-medium tracking-[0.12em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand lg:px-3 lg:text-[13px] ${
     isActive
-      ? 'text-ink after:scale-x-100'
-      : 'text-ink/70 hover:text-ink after:scale-x-0 hover:after:scale-x-100'
-  } after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:bg-brand after:transition-transform after:duration-200 motion-reduce:after:transition-none`
+      ? 'font-semibold text-brand after:scale-x-100'
+      : 'text-ink/80 hover:text-brand after:scale-x-0 hover:after:scale-x-100'
+  } after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-[2px] after:origin-left after:bg-brand after:transition-transform after:duration-200 motion-reduce:after:transition-none lg:after:inset-x-3`
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -37,22 +135,16 @@ const Header = () => {
   useEffect(() => {
     const syncHeaderMetrics = () => {
       const headerEl = headerRef.current
-
       if (headerEl) {
         const headerHeight = headerEl.getBoundingClientRect().height
-        document.documentElement.style.setProperty(
-          '--header-height',
-          `${headerHeight}px`,
-        )
+        document.documentElement.style.setProperty('--header-height', `${headerHeight}px`)
       }
-
       setScrolled(window.scrollY > 12)
     }
 
     syncHeaderMetrics()
     window.addEventListener('scroll', syncHeaderMetrics, { passive: true })
     window.addEventListener('resize', syncHeaderMetrics, { passive: true })
-
     return () => {
       window.removeEventListener('scroll', syncHeaderMetrics)
       window.removeEventListener('resize', syncHeaderMetrics)
@@ -67,11 +159,8 @@ const Header = () => {
   }
 
   return (
-    <header
-      ref={headerRef}
-      onKeyDown={handleKeyDown}
-      className="sticky top-0 z-50 w-full"
-    >
+    /* Keep <header> free of backdrop-filter/transform so fixed mobile drawer fills 100dvh */
+    <header ref={headerRef} onKeyDown={handleKeyDown} className="sticky top-0 z-50 w-full">
       <a
         href="#main-content"
         className="visually-hidden fixed top-2.5 left-4 z-[60] rounded-full bg-ink px-4 py-2 text-xs font-semibold text-paper shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
@@ -79,80 +168,80 @@ const Header = () => {
         Skip to main content
       </a>
 
+      {/* Clean White Top Bar: Bold Brand Left, Spacious Uppercase Nav Right */}
       <div
-        className={`relative z-50 bg-paper/85 text-ink backdrop-blur-md transition-shadow duration-200 motion-reduce:transition-none ${
-          scrolled ? 'shadow-[0_10px_30px_-20px_rgba(23,40,38,0.28)]' : ''
+        className={`relative z-50 border-b border-ink/8 bg-white/95 text-ink backdrop-blur-md transition-shadow duration-200 motion-reduce:transition-none ${
+          scrolled ? 'shadow-[0_10px_28px_-18px_rgba(23,40,38,0.22)]' : ''
         }`}
       >
-        <div className="w-full px-4 py-1.5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center border-y border-ink/20 py-2">
-            <Link
-              to="/"
-              onClick={closeMenu}
-              className="col-start-2 row-start-1 justify-self-center rounded-sm text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-20">
+          {/* Left: Bold Geometric Agency Wordmark */}
+          <Link
+            to="/"
+            onClick={closeMenu}
+            className="group inline-flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          >
+            <span
+              aria-hidden="true"
+              className="grid size-8 place-items-center rounded-full bg-ink text-mint transition-transform duration-300 group-hover:rotate-12 motion-reduce:transition-none"
             >
-              <span className="block font-serif text-[1.65rem] leading-none tracking-tight text-ink sm:text-[1.95rem]">
-                Veridian
-                <span aria-hidden="true" className="text-brand">
-                  .
-                </span>
-              </span>
+              <span className="font-serif text-base italic leading-none">V</span>
+            </span>
+            <span className="font-sans text-[1.45rem] font-bold tracking-[-0.03em] text-ink sm:text-[1.65rem]">
+              veridian
+              <span className="text-xs font-semibold tracking-normal text-brand">.pr</span>
+            </span>
+          </Link>
 
-              <span className="mt-1 block text-[8.5px] font-medium tracking-[0.24em] text-ink/70 uppercase sm:text-[9px]">
-                PR &amp; Brand Studio
-              </span>
-            </Link>
-
-            <nav aria-label="Primary" className="hidden md:contents">
-              <div className="col-start-1 row-start-1 flex items-center justify-evenly gap-4 pr-4 lg:pr-8">
-                {leftLinks.map(({ label, to }) => (
-                  <NavLink
-                    key={to}
-                    to={to}
-                    end={to === '/'}
-                    className={desktopLinkClasses}
-                  >
-                    {label}
-                  </NavLink>
-                ))}
-              </div>
-
-              <div className="col-start-3 row-start-1 flex items-center justify-evenly gap-3 pl-4 lg:pl-8">
-                {rightLinks.map(({ label, to }) => (
-                  <NavLink key={to} to={to} className={desktopLinkClasses}>
-                    {label}
-                  </NavLink>
-                ))}
-
-                <span aria-hidden="true" className="h-4 w-px shrink-0 bg-ink/20" />
-
-                <NavLink to="/contact" className={desktopLinkClasses}>
-                  Contact
-                </NavLink>
-              </div>
-            </nav>
-
-            <div className="col-start-3 row-start-1 flex justify-end md:hidden">
-              <button
-                ref={menuButtonRef}
-                type="button"
-                aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-                aria-expanded={menuOpen}
-                aria-controls={menuId}
-                onClick={() => setMenuOpen((open) => !open)}
-                className="grid size-9 place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          {/* Right: Spacious Uppercase Navigation */}
+          <nav aria-label="Primary" className="hidden items-center gap-4 md:flex lg:gap-7">
+            {navLinks.map(({ label, to }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                className={desktopLinkClasses}
               >
-                {menuOpen ? (
-                  <FiX aria-hidden="true" className="size-4" />
-                ) : (
-                  <FiMenu aria-hidden="true" className="size-4" />
+                {({ isActive }) => (
+                  <>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2"
+                      >
+                        <NavActiveEmblem
+                          to={to}
+                          className="nav-emblem-active size-5 drop-shadow-[0_2px_4px_rgba(23,40,38,0.16)]"
+                        />
+                      </span>
+                    )}
+                    <span>{label}</span>
+                  </>
                 )}
-              </button>
-            </div>
-          </div>
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* Mobile Menu Trigger */}
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="grid size-10 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand md:hidden"
+          >
+            {menuOpen ? (
+              <FiX aria-hidden="true" className="size-4" />
+            ) : (
+              <FiMenu aria-hidden="true" className="size-4" />
+            )}
+          </button>
         </div>
       </div>
 
+      {/* Full-Viewport Mobile Editorial Drawer */}
       <div
         id={menuId}
         inert={!menuOpen}
@@ -162,11 +251,8 @@ const Header = () => {
             : 'pointer-events-none -translate-y-3 opacity-0'
         }`}
       >
-        <nav
-          aria-label="Mobile"
-          className="divide-y divide-ink/12 border-y border-ink/12"
-        >
-          {allMobileLinks.map(({ index, label, to }) => (
+        <nav aria-label="Mobile" className="divide-y divide-ink/12 border-y border-ink/12">
+          {navLinks.map(({ index, label, to }) => (
             <NavLink
               key={to}
               to={to}
@@ -178,10 +264,19 @@ const Header = () => {
                 }`
               }
             >
-              <span className="font-serif text-3xl tracking-tight">{label}</span>
-              <span className="text-xs font-semibold tracking-[0.16em] text-brand">
-                {index}
-              </span>
+              {({ isActive }) => (
+                <>
+                  <span className="inline-flex items-center gap-3 font-serif text-3xl tracking-tight">
+                    {isActive && (
+                      <NavActiveEmblem to={to} className="nav-emblem-active size-6 shrink-0" />
+                    )}
+                    <span>{label}</span>
+                  </span>
+                  <span className="text-xs font-semibold tracking-[0.16em] text-brand">
+                    {index}
+                  </span>
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -195,7 +290,6 @@ const Header = () => {
             <span>Start a Conversation</span>
             <FiArrowUpRight aria-hidden="true" className="size-4" />
           </Link>
-
           <p className="text-center text-xs text-ink/55">
             Mumbai · Bengaluru · London · hello@veridianpr.com
           </p>

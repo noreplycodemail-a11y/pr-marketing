@@ -237,8 +237,83 @@
   }
 }
 
+@keyframes arrow-nudge-right {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(12px, 0, 0);
+  }
+}
+
+@keyframes starburst-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.text-outline-ink {
+  color: transparent;
+  -webkit-text-stroke: 1.25px var(--color-ink);
+}
+
+@media (forced-colors: active) {
+  .text-outline-ink {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
+  }
+}
+
+@keyframes doodle-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--doodle-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(calc(var(--doodle-rot, 0deg) + 3deg));
+  }
+}
+
+@keyframes doodle-float-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--doodle-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(0, 10px, 0) rotate(calc(var(--doodle-rot, 0deg) - 3deg));
+  }
+}
+
 /* Motion only enabled when the user has not requested reduced motion */
 @media (prefers-reduced-motion: no-preference) {
+  .doodle-float-a {
+    animation: doodle-float-slow 7s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .doodle-float-b {
+    animation: doodle-float-alt 8.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .starburst-spin {
+    animation: starburst-spin 14s linear infinite;
+    will-change: transform;
+  }
+
+  .arrow-nudge {
+    animation: arrow-nudge-right 3.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .marquee-track[data-paused="true"] .starburst-spin,
+  .marquee-wrap:hover .starburst-spin {
+    animation-play-state: paused;
+  }
   .hero-media-drift {
     animation: hero-media-drift 22s ease-in-out infinite;
     will-change: transform;
@@ -449,4 +524,58 @@
     linear-gradient(to right, rgb(23 40 38 / 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(23 40 38 / 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
+}
+
+/* 3D Brand Partner Flip Grid */
+.brand-flip-scene {
+  perspective: 1100px;
+}
+
+.brand-flip-card {
+  transform-style: preserve-3d;
+}
+
+.brand-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.brand-flip-face-back {
+  transform: rotateX(180deg);
+}
+
+.brand-mark-hover {
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-flip-card {
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .brand-mark-hover {
+    transition: scale 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group\/tile:hover .brand-mark-hover,
+  .group\/tile:focus-visible .brand-mark-hover {
+    scale: 1.07;
+  }
+
+  @keyframes nav-emblem-bob {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(-3deg);
+    }
+    50% {
+      transform: translate3d(0, -3px, 0) rotate(4deg);
+    }
+  }
+
+  .nav-emblem-active {
+    animation:
+      hero-fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both,
+      nav-emblem-bob 3.2s ease-in-out 0.35s infinite;
+    will-change: transform;
+  }
 }

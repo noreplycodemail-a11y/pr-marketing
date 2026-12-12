@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
  * while the next higher z-index section slides up over it.
  * Falls back to normal scrolling on mobile (< 768px) and reduced motion.
  */
-const StickyStackLayer = ({ zIndex = 20, className = '', children }) => {
+const StickyStackLayer = ({ zIndex = 20, topShadow = true, className = '', children }) => {
   const layerRef = useRef(null)
   const [stickyEnabled, setStickyEnabled] = useState(false)
 
@@ -55,7 +55,7 @@ const StickyStackLayer = ({ zIndex = 20, className = '', children }) => {
       ref={layerRef}
       data-sticky-enabled={stickyEnabled}
       style={{ zIndex }}
-      className={`sticky-stack-layer shadow-[0_-24px_60px_-18px_rgba(23,40,38,0.32)] ${className}`}
+      className={`sticky-stack-layer ${topShadow ? 'shadow-[0_-24px_60px_-18px_rgba(23,40,38,0.32)]' : ''} ${className}`}
     >
       {children}
     </div>

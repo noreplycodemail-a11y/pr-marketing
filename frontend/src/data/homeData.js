@@ -5,6 +5,7 @@ import caseClimateImg from '../assets/case-climate.jpg'
 import caseD2cImg from '../assets/case-d2c.jpg'
 import caseFintechImg from '../assets/case-fintech.jpg'
 import caseTechImg from '../assets/case-tech.jpg'
+import earnedPressImg from '../assets/earned-press.jpg'
 
 export const pressRibbonTop = [
   'EDITORIAL PRESS',
@@ -137,26 +138,34 @@ export const pressLedger = [
   {
     year: '2026',
     publication: 'Fast Company',
-    headline: 'How category leaders turn earned trust into product velocity',
+    headline: 'How category leaders turn earned trust into 3.2x product velocity.',
     sector: 'Enterprise Tech',
+    image: campaignCreatorImg,
+    alt: 'Creative PR production studio with cinema camera and forest-green backdrop',
   },
   {
     year: '2026',
     publication: 'Wallpaper*',
-    headline: 'Inside Solenne Maison’s quiet architectural launch week',
+    headline: 'Inside Solenne Maison’s 18M+ reach architectural launch week.',
     sector: 'Consumer & Luxury',
+    image: campaignLaunchImg,
+    alt: 'Minimalist architectural exhibition and brand launch gallery with travertine plinths',
   },
   {
     year: '2025',
     publication: 'The Economic Times',
-    headline: 'Kestrel Pay’s Series C playbook reshapes B2B fintech narrative',
+    headline: 'Kestrel Pay went from challenger to +340% share of voice in a year.',
     sector: 'Fintech',
+    image: caseFintechImg,
+    alt: 'Translucent emerald glass cards and matte slate cubes on warm travertine stone',
   },
   {
     year: '2025',
     publication: 'Monocle',
-    headline: 'Why modern PR studios act more like cultural editorial rooms',
+    headline: 'Why modern PR studios act more like cultural editorial rooms.',
     sector: 'Agency Feature',
+    image: earnedPressImg,
+    alt: 'Editorial newsprint broadsheets and forest-green hardcover monograph on travertine stone',
   },
 ]
 
@@ -245,6 +254,69 @@ export const engagementFaqs = [
     question: 'How do you measure PR and earned campaign impact?',
     answer:
       'We report against tier-one share of voice, key-message pull-through, organic search lift, and inbound commercial pipeline rather than vanity impression totals.',
+  },
+]
+
+export const partnerBrandSlots = [
+  {
+    id: 'slot-01',
+    front: { eyebrow: 'KESTREL', name: 'opus', sub: 'ENTERPRISE PAY', variant: 'dots-mark' },
+    back: { eyebrow: 'MONOLITH', name: 'forma', sub: 'DESIGN PRESS', variant: 'dots-mark' },
+  },
+  {
+    id: 'slot-02',
+    front: { name: 'avartana', sub: 'Culinary & Hospitality', variant: 'flourish-serif' },
+    back: { name: 'solenne', sub: 'Architectural Maison', variant: 'flourish-serif' },
+  },
+  {
+    id: 'slot-03',
+    front: { eyebrow: 'NordGrid', name: 'MAX POWER', sub: '', variant: 'condensed-stack' },
+    back: { eyebrow: 'Quarry', name: 'CORE TECH', sub: '', variant: 'condensed-stack' },
+  },
+  {
+    id: 'slot-04',
+    front: { name: 'SPECTA', sub: 'QUARTZ SURFACES', variant: 'crest-top' },
+    back: { name: 'AURUM', sub: 'CAPITAL PARTNERS', variant: 'crest-top' },
+  },
+  {
+    id: 'slot-05',
+    front: { name: 'ample', sub: '', variant: 'ribbon-inline' },
+    back: { name: 'vela', sub: '', variant: 'ribbon-inline' },
+  },
+  {
+    id: 'slot-06',
+    front: { eyebrow: 'BOTANICA', name: 'Solenne', sub: '', variant: 'oval-heritage' },
+    back: { eyebrow: 'SAFFRON', name: 'Aurelia', sub: '', variant: 'oval-heritage' },
+  },
+  {
+    id: 'slot-07',
+    front: { name: 'FORGE', sub: 'VENTURES', variant: 'emblem-stacked' },
+    back: { name: 'VERTEX', sub: 'SYSTEMS', variant: 'emblem-stacked' },
+  },
+  {
+    id: 'slot-08',
+    front: { name: 'Ovea', sub: 'CARE LABS', variant: 'calligraphic-wing' },
+    back: { name: 'Kora', sub: 'ATELIER', variant: 'calligraphic-wing' },
+  },
+  {
+    id: 'slot-09',
+    front: { name: 'Noor', sub: 'for future craft', variant: 'script-spark' },
+    back: { name: 'Boreal', sub: 'woven heritage', variant: 'script-spark' },
+  },
+  {
+    id: 'slot-10',
+    front: { badge: 'H', name: 'HAUSER', sub: 'Germany', variant: 'boxed-italic' },
+    back: { badge: 'K', name: 'KAIRO', sub: 'Zurich', variant: 'boxed-italic' },
+  },
+  {
+    id: 'slot-11',
+    front: { name: 'KAABIL', sub: 'brand ready', variant: 'slash-dynamic' },
+    back: { name: 'MERIDIAN', sub: 'bio science', variant: 'slash-dynamic' },
+  },
+  {
+    id: 'slot-12',
+    front: { name: 'Episol', sub: '™', variant: 'outline-display' },
+    back: { name: 'Vespera', sub: '™', variant: 'outline-display' },
   },
 ]
 

@@ -1,180 +1,124 @@
-import { useRef } from 'react'
-import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from 'react-icons/fi'
+import { FiArrowRight } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
-import {
-  caseStudies,
-  caseStudyFilters,
-  pressRibbonBottom,
-  pressRibbonTop,
-} from '../../data/homeData'
+import { caseStudies } from '../../data/homeData'
 
-const CampaignsSection = ({ activeSector, onSectorChange }) => {
-  const trackRef = useRef(null)
+const panelHoverThemes = [
+  {
+    bg: 'hover:bg-brand focus-within:bg-brand',
+    titleHover: 'group-hover:text-white group-focus-within:text-white',
+    bodyHover: 'group-hover:text-white/90 group-focus-within:text-white/90',
+    metaHover: 'group-hover:text-mint group-focus-within:text-mint',
+    arrowHover:
+      'group-hover:border-white group-hover:bg-white group-hover:text-ink group-focus-within:border-white group-focus-within:bg-white group-focus-within:text-ink',
+  },
+  {
+    bg: 'hover:bg-mint focus-within:bg-mint',
+    titleHover: 'group-hover:text-ink group-focus-within:text-ink',
+    bodyHover: 'group-hover:text-ink/85 group-focus-within:text-ink/85',
+    metaHover: 'group-hover:text-brand group-focus-within:text-brand',
+    arrowHover:
+      'group-hover:border-ink group-hover:bg-ink group-hover:text-mint group-focus-within:border-ink group-focus-within:bg-ink group-focus-within:text-mint',
+  },
+  {
+    bg: 'hover:bg-ink focus-within:bg-ink',
+    titleHover: 'group-hover:text-paper group-focus-within:text-paper',
+    bodyHover: 'group-hover:text-paper/85 group-focus-within:text-paper/85',
+    metaHover: 'group-hover:text-mint group-focus-within:text-mint',
+    arrowHover:
+      'group-hover:border-mint group-hover:bg-mint group-hover:text-ink group-focus-within:border-mint group-focus-within:bg-mint group-focus-within:text-ink',
+  },
+  {
+    bg: 'hover:bg-forest focus-within:bg-forest',
+    titleHover: 'group-hover:text-white group-focus-within:text-white',
+    bodyHover: 'group-hover:text-paper/85 group-focus-within:text-paper/85',
+    metaHover: 'group-hover:text-mint group-focus-within:text-mint',
+    arrowHover:
+      'group-hover:border-white group-hover:bg-white group-hover:text-ink group-focus-within:border-white group-focus-within:bg-white group-focus-within:text-ink',
+  },
+]
 
-  const visibleCases =
-    activeSector === 'All'
-      ? caseStudies
-      : caseStudies.filter((item) => item.sector === activeSector)
+const panelTitles = [
+  ['Brand', 'Narrative'],
+  ['Cultural', 'Launch'],
+  ['Creator', '& Film'],
+  ['D2C &', 'Growth'],
+]
 
-  const scrollTrack = (direction) => {
-    const el = trackRef.current
-    if (!el) return
-    const step = el.clientWidth + 28
-    el.scrollBy({
-      left: direction * step,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'auto'
-        : 'smooth',
-    })
-  }
-
+const CampaignsSection = () => {
   return (
-    <section className="relative overflow-x-clip bg-[#EFECE3] pt-20 pb-12 lg:pt-24 lg:pb-16">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Header + Underlined Sector Tabs (no pill badges) */}
-        <div className="reveal-on-scroll flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-brand uppercase">
-              Selected Work
-            </p>
-            <h2 className="mt-2.5 max-w-xl font-serif text-4xl leading-[1.08] tracking-tight text-ink sm:text-5xl">
-              Campaigns shaped for{' '}
-              <em className="italic text-brand">cultural impact.</em>
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-6">
-            <div
-              role="group"
-              aria-label="Filter campaigns by sector"
-              className="flex flex-wrap gap-5"
-            >
-              {caseStudyFilters.map((sector) => {
-                const isSelected = activeSector === sector
-                return (
-                  <button
-                    key={sector}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => onSectorChange(sector)}
-                    className={`border-b-2 pb-1 text-xs font-semibold tracking-[0.06em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${
-                      isSelected
-                        ? 'border-brand text-ink'
-                        : 'border-transparent text-ink/55 hover:text-ink'
-                    }`}
-                  >
-                    {sector}
-                  </button>
-                )
-              })}
-            </div>
-
-            <div className="hidden items-center gap-2 sm:flex">
-              <button
-                type="button"
-                aria-label="Scroll campaigns left"
-                onClick={() => scrollTrack(-1)}
-                className="grid size-10 place-items-center rounded-full border border-ink/20 bg-paper text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              >
-                <FiArrowLeft aria-hidden="true" className="size-4" />
-              </button>
-              <button
-                type="button"
-                aria-label="Scroll campaigns right"
-                onClick={() => scrollTrack(1)}
-                className="grid size-10 place-items-center rounded-full border border-ink/20 bg-paper text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              >
-                <FiArrowRight aria-hidden="true" className="size-4" />
-              </button>
-            </div>
-          </div>
+    <section className="relative overflow-x-clip bg-white pt-16 text-ink lg:pt-20">
+      {/* Compact Header */}
+      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-5 pb-12 sm:px-8 lg:flex-row lg:items-end">
+        <div className="reveal-from-left">
+          <p className="text-xs font-semibold tracking-[0.2em] text-brand uppercase">
+            Selected Work
+          </p>
+          <h2 className="mt-2 font-serif text-3xl leading-[1.08] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            Campaigns shaped for{' '}
+            <em className="italic text-brand">cultural impact.</em>
+          </h2>
         </div>
 
-        {/* Opposing Left & Right Scroll-Driven Minimal Typography Ribbons */}
-        <div
-          aria-hidden="true"
-          className="mt-9 space-y-2.5 overflow-hidden border-y border-ink/10 py-3.5"
+        <Link
+          to="/work"
+          className="reveal-from-right inline-flex w-fit items-center gap-2 border-b border-ink/25 pb-1 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
         >
-          <div className="scroll-shift-right flex w-max items-center gap-8">
-            {[...pressRibbonTop, ...pressRibbonTop].map((item, i) => (
-              <span
-                key={`top-${i}`}
-                className="text-[11px] font-semibold tracking-[0.2em] whitespace-nowrap text-brand/85 uppercase"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-          <div className="scroll-shift-left flex w-max items-center gap-8">
-            {[...pressRibbonBottom, ...pressRibbonBottom].map((item, i) => (
-              <span
-                key={`bot-${i}`}
-                className="text-[11px] font-medium tracking-[0.2em] whitespace-nowrap text-ink/50 uppercase"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
+          <span>View All Case Studies</span>
+          <FiArrowRight aria-hidden="true" className="size-3.5" />
+        </Link>
       </div>
 
-      {/* Horizontal Snap Gallery (2 full cards on desktop, 1 full card on mobile — no clipped edge cards) */}
-      <div className="mx-auto mt-10 max-w-7xl px-5 sm:px-8">
-        <div
-          ref={trackRef}
-          tabIndex={0}
-          aria-label="Campaign stories horizontal gallery"
-          className="no-scrollbar flex snap-x snap-mandatory gap-7 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-        >
-          {visibleCases.map((study) => (
-            <article
+      {/* 4-Column Full-Bleed Interactive Hover-Color Panels */}
+      <div className="grid grid-cols-1 divide-y divide-ink/10 border-t border-ink/10 md:grid-cols-2 md:divide-x lg:grid-cols-4 lg:divide-y-0">
+        {caseStudies.map((study, idx) => {
+          const theme = panelHoverThemes[idx % panelHoverThemes.length]
+          const [line1, line2] = panelTitles[idx] ?? [study.sector, '']
+
+          return (
+            <Link
               key={study.id}
-              className="campaign-slide group flex w-full shrink-0 snap-start flex-col md:w-[calc((100%-1.75rem)/2)]"
+              to="/work"
+              aria-label={`${line1} ${line2} — ${study.client}: ${study.title}`}
+              className={`group relative flex min-h-[340px] flex-col items-center justify-between bg-white px-7 py-14 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none lg:min-h-[520px] lg:px-8 lg:py-20 ${theme.bg}`}
             >
-              <Link
-                to="/work"
-                className="block overflow-hidden rounded-2xl bg-forest focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-              >
-                <img
-                  src={study.image}
-                  alt={study.alt}
-                  loading="lazy"
-                  width="1280"
-                  height="720"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
-                />
-              </Link>
+              {/* Top spacer for vertical optical centering on desktop */}
+              <span aria-hidden="true" className="hidden lg:block lg:h-4" />
 
-              <div className="mt-5 flex flex-1 flex-col justify-between">
-                <div>
-                  <p className="text-xs font-medium tracking-[0.12em] text-brand uppercase">
-                    {study.client} · {study.metric}
-                  </p>
+              {/* Centered Display Title + Hover-Revealed Campaign Story */}
+              <div className="my-auto flex flex-col items-center">
+                <h3
+                  className={`font-sans text-3xl leading-[1.12] font-bold tracking-tight text-ink/25 transition-colors duration-300 motion-reduce:transition-none sm:text-4xl ${theme.titleHover}`}
+                >
+                  <span className="block">{line1}</span>
+                  <span className="block">{line2}</span>
+                </h3>
 
-                  <h3 className="mt-2 font-serif text-2xl leading-snug tracking-tight text-ink sm:text-[1.75rem]">
-                    {study.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink/70">
-                    {study.story}
-                  </p>
-                </div>
-
-                <div className="mt-4">
-                  <Link
-                    to="/work"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.12em] text-ink uppercase transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-                  >
-                    <span>View Campaign</span>
-                    <FiArrowUpRight
-                      aria-hidden="true"
-                      className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                    />
-                  </Link>
+                <div className="grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none lg:grid-rows-[0fr] lg:opacity-0 lg:group-hover:grid-rows-[1fr] lg:group-hover:opacity-100 lg:group-focus-within:grid-rows-[1fr] lg:group-focus-within:opacity-100">
+                  <div className="overflow-hidden">
+                    <p
+                      className={`mt-5 text-[11px] font-semibold tracking-[0.16em] text-brand uppercase transition-colors duration-300 ${theme.metaHover}`}
+                    >
+                      {study.client} · {study.metric}
+                    </p>
+                    <p
+                      className={`mx-auto mt-2.5 max-w-[26ch] text-sm leading-relaxed text-ink/70 transition-colors duration-300 ${theme.bodyHover}`}
+                    >
+                      {study.story}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </article>
-          ))}
-        </div>
+
+              {/* Bottom Circular Arrow Indicator */}
+              <span
+                aria-hidden="true"
+                className={`mt-8 grid size-11 place-items-center rounded-full border border-ink/20 bg-white text-ink transition-all duration-300 group-hover:scale-110 motion-reduce:transition-none ${theme.arrowHover}`}
+              >
+                <FiArrowRight className="size-4" />
+              </span>
+            </Link>
+          )
+        })}
       </div>
     </section>
   )
