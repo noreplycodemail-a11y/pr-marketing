@@ -128,9 +128,9 @@ export const methodologyPillars = [
 ]
 
 export const impactMetrics = [
-  { value: '42B+', label: 'Earned Impressions Across Global Press' },
-  { value: '140+', label: 'Integrated PR & Brand Launches' },
-  { value: '94%', label: 'Multi-Year Client Retention' },
+  { target: 42, suffix: 'B+', value: '42B+', label: 'Earned Impressions Across Global Press' },
+  { target: 140, suffix: '+', value: '140+', label: 'Integrated PR & Brand Launches' },
+  { target: 94, suffix: '%', value: '94%', label: 'Multi-Year Client Retention' },
 ]
 
 export const pressLedger = [
@@ -206,4 +206,46 @@ export const sectorShowcaseImages = [
     alt: 'Forest-green hardcover brand books and cream paper proofs on travertine stone',
   },
 ]
+
+export const studioLocations = [
+  {
+    city: 'Mumbai',
+    zone: 'IST · UTC+5:30',
+    focus: 'National Business Press, Capital Markets & Consumer Launches',
+  },
+  {
+    city: 'Bengaluru',
+    zone: 'IST · UTC+5:30',
+    focus: 'Enterprise AI, SaaS Narratives & Founder Positioning',
+  },
+  {
+    city: 'London',
+    zone: 'GMT · UTC+0',
+    focus: 'Global Editorial Desk, Cross-Border PR & Cultural Partnerships',
+  },
+]
+
+export const engagementFaqs = [
+  {
+    question: 'Do you work on ongoing retainers or single launch campaigns?',
+    answer:
+      'Both. Most partners begin with a focused 90-day market launch or narrative reset, then transition into an integrated PR and brand marketing retainer as momentum scales.',
+  },
+  {
+    question: 'How do PR and brand marketing work together in practice?',
+    answer:
+      'Instead of splitting press, founder thought leadership, and digital campaigns across separate silos, one senior editorial desk shapes the core story and adapts it seamlessly across media, creators, and brand films.',
+  },
+  {
+    question: 'How quickly can a new campaign go live after onboarding?',
+    answer:
+      'Narrative mapping and media audit take two weeks. First press briefings, brand assets, and creator outreach typically launch within three to four weeks of kickoff.',
+  },
+  {
+    question: 'How do you measure PR and earned campaign impact?',
+    answer:
+      'We report against tier-one share of voice, key-message pull-through, organic search lift, and inbound commercial pipeline rather than vanity impression totals.',
+  },
+]
+
 

@@ -1,5 +1,6 @@
 import { FiArrowUpRight, FiInstagram, FiLinkedin, FiMail } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
+import codeCrafterLogo from '../assets/codecrafter-logo.png'
 
 const navigationLinks = [
   { label: 'Home', to: '/' },
@@ -127,11 +128,34 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 pt-7 text-xs text-paper/55 sm:flex-row sm:items-center">
-          <p>© {year} Veridian Communications. Crafted for clarity &amp; earned influence.</p>
+        <div className="grid gap-5 pt-8 text-xs text-paper/60 md:grid-cols-3 md:items-center">
+          <p className="md:justify-self-start">
+            © {year} Veridian Communications. All rights reserved.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-2.5 md:justify-self-center">
+            <span className="text-[11px] font-medium tracking-[0.12em] text-paper/65 uppercase">
+              Designed &amp; Developed by
+            </span>
+            <a
+              href="https://www.codecrafter.co.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Designed and developed by CodeCrafter Web Solutions"
+              className="group inline-flex items-center rounded-sm py-1 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint"
+            >
+              <img
+                src={codeCrafterLogo}
+                alt="CodeCrafter Web Solutions"
+                loading="lazy"
+                className="h-6 w-auto object-contain opacity-90 brightness-0 invert transition-[opacity,transform] duration-200 group-hover:scale-[1.03] group-hover:opacity-100 motion-reduce:transition-none sm:h-7"
+              />
+            </a>
+          </div>
+
           <a
             href="#main-content"
-            className="rounded-sm transition-colors hover:text-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+            className="w-fit rounded-sm transition-colors hover:text-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint md:justify-self-end"
           >
             Back to top ↑
           </a>

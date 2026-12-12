@@ -19,7 +19,7 @@ const CampaignsSection = ({ activeSector, onSectorChange }) => {
   const scrollTrack = (direction) => {
     const el = trackRef.current
     if (!el) return
-    const step = Math.max(320, el.clientWidth * 0.62)
+    const step = el.clientWidth + 28
     el.scrollBy({
       left: direction * step,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -29,7 +29,7 @@ const CampaignsSection = ({ activeSector, onSectorChange }) => {
   }
 
   return (
-    <section id="selected-work" className="relative overflow-x-clip bg-[#EFECE3] py-20 lg:py-28">
+    <section id="selected-work" className="relative overflow-x-clip bg-[#EFECE3] pt-20 pb-12 lg:pt-24 lg:pb-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header + Underlined Sector Tabs (no pill badges) */}
         <div className="reveal-on-scroll flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -118,61 +118,63 @@ const CampaignsSection = ({ activeSector, onSectorChange }) => {
         </div>
       </div>
 
-      {/* Horizontal Snap Gallery (zero badges on images or text) */}
-      <div
-        ref={trackRef}
-        tabIndex={0}
-        aria-label="Campaign stories horizontal gallery"
-        className="no-scrollbar mx-auto mt-10 flex max-w-7xl snap-x snap-mandatory gap-7 overflow-x-auto px-5 pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:px-8"
-      >
-        {visibleCases.map((study) => (
-          <article
-            key={study.id}
-            className="campaign-slide group flex w-[86%] shrink-0 snap-start flex-col sm:w-[62%] lg:w-[46%]"
-          >
-            <Link
-              to="/work"
-              className="block overflow-hidden rounded-2xl bg-forest focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+      {/* Horizontal Snap Gallery (2 full cards on desktop, 1 full card on mobile — no clipped edge cards) */}
+      <div className="mx-auto mt-10 max-w-7xl px-5 sm:px-8">
+        <div
+          ref={trackRef}
+          tabIndex={0}
+          aria-label="Campaign stories horizontal gallery"
+          className="no-scrollbar flex snap-x snap-mandatory gap-7 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+        >
+          {visibleCases.map((study) => (
+            <article
+              key={study.id}
+              className="campaign-slide group flex w-full shrink-0 snap-start flex-col md:w-[calc((100%-1.75rem)/2)]"
             >
-              <img
-                src={study.image}
-                alt={study.alt}
-                loading="lazy"
-                width="1280"
-                height="720"
-                className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
-              />
-            </Link>
+              <Link
+                to="/work"
+                className="block overflow-hidden rounded-2xl bg-forest focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+              >
+                <img
+                  src={study.image}
+                  alt={study.alt}
+                  loading="lazy"
+                  width="1280"
+                  height="720"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+                />
+              </Link>
 
-            <div className="mt-5 flex flex-1 flex-col justify-between">
-              <div>
-                <p className="text-xs font-medium tracking-[0.12em] text-brand uppercase">
-                  {study.client} · {study.metric}
-                </p>
+              <div className="mt-5 flex flex-1 flex-col justify-between">
+                <div>
+                  <p className="text-xs font-medium tracking-[0.12em] text-brand uppercase">
+                    {study.client} · {study.metric}
+                  </p>
 
-                <h3 className="mt-2 font-serif text-2xl leading-snug tracking-tight text-ink sm:text-[1.75rem]">
-                  {study.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink/70">
-                  {study.story}
-                </p>
+                  <h3 className="mt-2 font-serif text-2xl leading-snug tracking-tight text-ink sm:text-[1.75rem]">
+                    {study.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink/70">
+                    {study.story}
+                  </p>
+                </div>
+
+                <div className="mt-4">
+                  <Link
+                    to="/work"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.12em] text-ink uppercase transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                  >
+                    <span>View Campaign</span>
+                    <FiArrowUpRight
+                      aria-hidden="true"
+                      className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                    />
+                  </Link>
+                </div>
               </div>
-
-              <div className="mt-4">
-                <Link
-                  to="/work"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.12em] text-ink uppercase transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-                >
-                  <span>View Campaign</span>
-                  <FiArrowUpRight
-                    aria-hidden="true"
-                    className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                  />
-                </Link>
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )

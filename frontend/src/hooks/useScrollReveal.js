@@ -20,7 +20,7 @@ export function useScrollReveal(dependencyKey) {
 
     const targets = Array.from(
       document.querySelectorAll(
-        '.reveal-on-scroll, .reveal-scale-up, .reveal-from-left, .reveal-from-right',
+        '.reveal-on-scroll, .reveal-scale-up, .reveal-clip-up, .reveal-from-left, .reveal-from-right',
       ),
     )
 
