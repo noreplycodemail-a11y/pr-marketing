@@ -548,6 +548,18 @@
   scale: 1;
 }
 
+.monkey-paws-spring {
+  transform: translate3d(0, 112px, 0);
+}
+
+.monkey-paws-spring[data-pose="peek"] {
+  transform: translate3d(0, 32px, 0);
+}
+
+.monkey-paws-spring[data-pose="cover"] {
+  transform: translate3d(0, -28px, 0);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .brand-flip-card {
     transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
@@ -576,6 +588,51 @@
     animation:
       hero-fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both,
       nav-emblem-bob 3.2s ease-in-out 0.35s infinite;
+    will-change: transform;
+  }
+
+  .monkey-paws-spring {
+    transition: transform 0.52s ease-out;
+    transition-timing-function: linear(
+      0,
+      0.016 0.5%,
+      0.226 2%,
+      1.116 5.4%,
+      1.375 6.6%,
+      1.565 8.2%,
+      1.458 10.9%,
+      0.937 14.3%,
+      0.693 16.6%,
+      1.042 23.3%,
+      1.182 25.6%,
+      0.977 32.2%,
+      0.894 34.5%,
+      1.045 42.4%,
+      0.979 50.9%,
+      1.013 59.9%,
+      0.995 88.9%,
+      1
+    );
+  }
+
+  @keyframes monkey-startle-shiver {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate3d(-2px, -1.5px, 0) rotate(-2deg);
+    }
+    50% {
+      transform: translate3d(2px, 0, 0) rotate(2deg);
+    }
+    75% {
+      transform: translate3d(-1.5px, -1px, 0) rotate(-1.5deg);
+    }
+  }
+
+  .monkey-startled {
+    animation: monkey-startle-shiver 0.28s ease-in-out infinite;
     will-change: transform;
   }
 }

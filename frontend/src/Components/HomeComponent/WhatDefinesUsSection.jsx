@@ -1,9 +1,10 @@
 import { FiArrowRight } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
+import CultureWatcherMonkey from './CultureWatcherMonkey'
 
 const WhatDefinesUsSection = () => {
   return (
-    <section className="relative overflow-hidden border-y border-ink/8 bg-white py-24 text-ink lg:py-32">
+    <section className="relative overflow-hidden border-y border-ink/8 bg-white pt-12 pb-16 text-ink lg:pt-16 lg:pb-22">
       {/* Subtle 1px geometric loop & circle line-art background (scroll-animated) */}
       <div
         aria-hidden="true"
@@ -37,47 +38,13 @@ const WhatDefinesUsSection = () => {
       </div>
 
       <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
-        {/* Left: Bold Heading + Original Animated Architectural Arrow */}
+        {/* Left: Bold Heading + Interactive Cursor-Tracking Studio Monkey */}
         <div className="reveal-from-left lg:col-span-5">
           <h2 className="font-sans text-4xl font-bold tracking-[-0.025em] text-ink sm:text-5xl">
             What defines us
           </h2>
 
-          <div aria-hidden="true" className="mt-10 flex items-center gap-4 sm:mt-14">
-            <svg
-              viewBox="0 0 210 68"
-              fill="none"
-              className="arrow-nudge h-14 w-44 sm:h-16 sm:w-52"
-            >
-              {/* Soft mint orbit ring framing the stem */}
-              <circle
-                cx="34"
-                cy="34"
-                r="26"
-                stroke="#AFE2CA"
-                strokeWidth="3"
-              />
-              {/* Trailing emerald accent dot */}
-              <circle cx="34" cy="34" r="5" fill="#176253" />
-              {/* Crisp extended shaft & sharp arrowhead */}
-              <line
-                x1="46"
-                y1="34"
-                x2="190"
-                y2="34"
-                stroke="#172826"
-                strokeWidth="5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M164 12L194 34L164 56"
-                stroke="#172826"
-                strokeWidth="5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
+          <CultureWatcherMonkey />
         </div>
 
         {/* Right: Strong Manifesto + Concise Paragraph + Dark Pill CTA */}
