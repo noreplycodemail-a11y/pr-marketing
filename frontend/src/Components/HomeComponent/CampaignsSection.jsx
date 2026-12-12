@@ -1,4 +1,5 @@
-import { FiArrowRight } from 'react-icons/fi'
+import { useEffect, useRef } from 'react'
+import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { caseStudies } from '../../data/homeData'
 
@@ -8,6 +9,7 @@ const panelHoverThemes = [
     titleHover: 'group-hover:text-white group-focus-within:text-white',
     bodyHover: 'group-hover:text-white/90 group-focus-within:text-white/90',
     metaHover: 'group-hover:text-mint group-focus-within:text-mint',
+    indexHover: 'group-hover:text-white/60 group-focus-within:text-white/60',
     arrowHover:
       'group-hover:border-white group-hover:bg-white group-hover:text-ink group-focus-within:border-white group-focus-within:bg-white group-focus-within:text-ink',
   },
@@ -15,7 +17,8 @@ const panelHoverThemes = [
     bg: 'hover:bg-mint focus-within:bg-mint',
     titleHover: 'group-hover:text-ink group-focus-within:text-ink',
     bodyHover: 'group-hover:text-ink/85 group-focus-within:text-ink/85',
-    metaHover: 'group-hover:text-brand group-focus-within:text-brand',
+    metaHover: 'group-hover:text-ink group-focus-within:text-ink',
+    indexHover: 'group-hover:text-ink/60 group-focus-within:text-ink/60',
     arrowHover:
       'group-hover:border-ink group-hover:bg-ink group-hover:text-mint group-focus-within:border-ink group-focus-within:bg-ink group-focus-within:text-mint',
   },
@@ -24,6 +27,7 @@ const panelHoverThemes = [
     titleHover: 'group-hover:text-paper group-focus-within:text-paper',
     bodyHover: 'group-hover:text-paper/85 group-focus-within:text-paper/85',
     metaHover: 'group-hover:text-mint group-focus-within:text-mint',
+    indexHover: 'group-hover:text-paper/55 group-focus-within:text-paper/55',
     arrowHover:
       'group-hover:border-mint group-hover:bg-mint group-hover:text-ink group-focus-within:border-mint group-focus-within:bg-mint group-focus-within:text-ink',
   },
@@ -32,6 +36,7 @@ const panelHoverThemes = [
     titleHover: 'group-hover:text-white group-focus-within:text-white',
     bodyHover: 'group-hover:text-paper/85 group-focus-within:text-paper/85',
     metaHover: 'group-hover:text-mint group-focus-within:text-mint',
+    indexHover: 'group-hover:text-paper/55 group-focus-within:text-paper/55',
     arrowHover:
       'group-hover:border-white group-hover:bg-white group-hover:text-ink group-focus-within:border-white group-focus-within:bg-white group-focus-within:text-ink',
   },
@@ -42,12 +47,117 @@ const panelTitles = [
   ['Cultural', 'Launch'],
   ['Creator', '& Film'],
   ['D2C &', 'Growth'],
+  ['Tech &', 'AI PR'],
+  ['Fintech', 'Trust'],
+  ['Climate', '& ESG'],
 ]
 
+const clamp = (val, min, max) => Math.min(max, Math.max(min, val))
+
 const CampaignsSection = () => {
+  const railRef = useRef(null)
+  const targetScrollRef = useRef(0)
+  const currentScrollRef = useRef(0)
+  const rafIdRef = useRef(null)
+  const isScrubbingRef = useRef(false)
+
+  useEffect(() => {
+    const railEl = railRef.current
+    if (!railEl) return
+
+    currentScrollRef.current = railEl.scrollLeft
+    targetScrollRef.current = railEl.scrollLeft
+
+    return () => {
+      if (rafIdRef.current !== null) cancelAnimationFrame(rafIdRef.current)
+    }
+  }, [])
+
+  const startLerpLoop = () => {
+    if (rafIdRef.current !== null) return
+
+    const step = () => {
+      const railEl = railRef.current
+      if (!railEl) {
+        rafIdRef.current = null
+        return
+      }
+
+      const diff = targetScrollRef.current - currentScrollRef.current
+      if (Math.abs(diff) < 0.6) {
+        currentScrollRef.current = targetScrollRef.current
+        railEl.scrollLeft = currentScrollRef.current
+        rafIdRef.current = null
+        return
+      }
+
+      currentScrollRef.current += diff * 0.1
+      railEl.scrollLeft = currentScrollRef.current
+      rafIdRef.current = requestAnimationFrame(step)
+    }
+
+    rafIdRef.current = requestAnimationFrame(step)
+  }
+
+  const handlePointerMove = (event) => {
+    const railEl = railRef.current
+    if (!railEl || typeof window === 'undefined') return
+    if (
+      event.pointerType !== 'mouse' ||
+      !window.matchMedia('(hover: hover)').matches ||
+      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+    ) {
+      return
+    }
+
+    const maxScroll = railEl.scrollWidth - railEl.clientWidth
+    if (maxScroll <= 0) return
+
+    const rect = railEl.getBoundingClientRect()
+    const normalized = (event.clientX - rect.left) / Math.max(1, rect.width)
+    // Gentle 8% edge buffers so cards #1 and #7 align cleanly near either side
+    const progress = clamp((normalized - 0.08) / 0.84, 0, 1)
+
+    if (!isScrubbingRef.current) {
+      currentScrollRef.current = railEl.scrollLeft
+      isScrubbingRef.current = true
+    }
+
+    targetScrollRef.current = progress * maxScroll
+    startLerpLoop()
+  }
+
+  const handlePointerLeave = () => {
+    isScrubbingRef.current = false
+  }
+
+  const stepRail = (direction) => {
+    const railEl = railRef.current
+    if (!railEl) return
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const stepDistance = Math.max(280, Math.round(railEl.clientWidth * 0.34))
+    const maxScroll = Math.max(0, railEl.scrollWidth - railEl.clientWidth)
+    const nextScroll = clamp(railEl.scrollLeft + direction * stepDistance, 0, maxScroll)
+
+    if (rafIdRef.current !== null) {
+      cancelAnimationFrame(rafIdRef.current)
+      rafIdRef.current = null
+    }
+
+    currentScrollRef.current = nextScroll
+    targetScrollRef.current = nextScroll
+    railEl.scrollTo({
+      left: nextScroll,
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    })
+  }
+
   return (
     <section className="relative overflow-x-clip bg-white pt-16 text-ink lg:pt-20">
-      {/* Compact Header */}
+      {/* Compact Header + Rail Step Controls */}
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-5 pb-12 sm:px-8 lg:flex-row lg:items-end">
         <div className="reveal-from-left">
           <p className="text-xs font-semibold tracking-[0.2em] text-brand uppercase">
@@ -59,17 +169,43 @@ const CampaignsSection = () => {
           </h2>
         </div>
 
-        <Link
-          to="/work"
-          className="reveal-from-right inline-flex w-fit items-center gap-2 border-b border-ink/25 pb-1 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-        >
-          <span>View All Case Studies</span>
-          <FiArrowRight aria-hidden="true" className="size-3.5" />
-        </Link>
+        <div className="reveal-from-right flex flex-wrap items-center gap-4">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => stepRail(-1)}
+              aria-label="Scroll case studies left"
+              className="grid size-9 cursor-pointer place-items-center rounded-full border border-ink/20 bg-white text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              <FiArrowLeft aria-hidden="true" className="size-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => stepRail(1)}
+              aria-label="Scroll case studies right"
+              className="grid size-9 cursor-pointer place-items-center rounded-full border border-ink/20 bg-white text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              <FiArrowRight aria-hidden="true" className="size-4" />
+            </button>
+          </div>
+
+          <Link
+            to="/work"
+            className="inline-flex w-fit items-center gap-2 border-b border-ink/25 pb-1 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          >
+            <span>View All Case Studies</span>
+            <FiArrowRight aria-hidden="true" className="size-3.5" />
+          </Link>
+        </div>
       </div>
 
-      {/* 4-Column Full-Bleed Interactive Hover-Color Panels */}
-      <div className="grid grid-cols-1 divide-y divide-ink/10 border-t border-ink/10 md:grid-cols-2 md:divide-x lg:grid-cols-4 lg:divide-y-0">
+      {/* Horizontal Cursor-Scrub Interactive Panels (hover cursor L<->R glides rail smoothly) */}
+      <div
+        ref={railRef}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        className="no-scrollbar flex overflow-x-auto divide-x divide-ink/10 border-t border-ink/10"
+      >
         {caseStudies.map((study, idx) => {
           const theme = panelHoverThemes[idx % panelHoverThemes.length]
           const [line1, line2] = panelTitles[idx] ?? [study.sector, '']
@@ -79,15 +215,19 @@ const CampaignsSection = () => {
               key={study.id}
               to="/work"
               aria-label={`${line1} ${line2} — ${study.client}: ${study.title}`}
-              className={`group relative flex min-h-[340px] flex-col items-center justify-between bg-white px-7 py-14 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none lg:min-h-[520px] lg:px-8 lg:py-20 ${theme.bg}`}
+              className={`group relative flex min-h-[360px] w-[82vw] shrink-0 flex-col items-center justify-between bg-white px-7 py-14 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none sm:w-[46vw] md:w-[34vw] lg:min-h-[520px] lg:w-[27vw] lg:px-8 lg:py-20 ${theme.bg}`}
             >
-              {/* Top spacer for vertical optical centering on desktop */}
-              <span aria-hidden="true" className="hidden lg:block lg:h-4" />
+              {/* Subtle Card Index */}
+              <span
+                className={`text-[11px] font-semibold tracking-[0.2em] text-ink/35 transition-colors duration-300 ${theme.indexHover}`}
+              >
+                0{idx + 1}
+              </span>
 
               {/* Centered Display Title + Hover-Revealed Campaign Story */}
-              <div className="my-auto flex flex-col items-center">
+              <div className="my-auto flex flex-col items-center transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none">
                 <h3
-                  className={`font-sans text-3xl leading-[1.12] font-bold tracking-tight text-ink/25 transition-colors duration-300 motion-reduce:transition-none sm:text-4xl ${theme.titleHover}`}
+                  className={`font-sans text-3xl leading-[1.12] font-bold tracking-tight text-ink/28 transition-colors duration-300 motion-reduce:transition-none sm:text-4xl ${theme.titleHover}`}
                 >
                   <span className="block">{line1}</span>
                   <span className="block">{line2}</span>

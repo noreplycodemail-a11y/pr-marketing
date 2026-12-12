@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #172826;
-  --color-forest: #14322e;
-  --color-paper: #f5f3ed;
-  --color-brand: #176253;
-  --color-mint: #afe2ca;
+  --color-ink: #0b1936;
+  --color-forest: #142d5c;
+  --color-paper: #f7f9fc;
+  --color-brand: #1d4ed8;
+  --color-mint: #ffa646;
 
-  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Outfit", "Jost", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Jost", "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Jost", "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -514,15 +515,15 @@
 /* Subtle architectural grid overlays */
 .bg-grid-dark {
   background-image:
-    linear-gradient(to right, rgb(175 226 202 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(175 226 202 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(255 166 70 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 166 70 / 0.08) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .bg-grid-light {
   background-image:
-    linear-gradient(to right, rgb(23 40 38 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(23 40 38 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgb(11 25 54 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 25 54 / 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 

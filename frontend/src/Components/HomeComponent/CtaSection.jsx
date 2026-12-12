@@ -24,7 +24,7 @@ const CtaSection = () => {
 
           <a
             href="mailto:hello@veridianpr.com"
-            className="border-b border-paper/35 pb-1 text-sm font-medium text-paper transition-colors hover:border-mint hover:text-mint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
+            className="border-b border-paper/35 pb-1 text-sm font-medium text-paper transition-colors hover:border-[#FFE0BA] hover:text-[#FFE0BA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
           >
             hello@veridianpr.com
           </a>

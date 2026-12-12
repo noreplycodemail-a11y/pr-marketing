@@ -50,16 +50,15 @@ const WhatDefinesUsSection = () => {
         {/* Right: Strong Manifesto + Concise Paragraph + Dark Pill CTA */}
         <div className="reveal-from-right lg:col-span-7">
           <p className="font-sans text-xl leading-[1.35] font-semibold tracking-[-0.015em] text-ink sm:text-2xl lg:text-[1.7rem]">
-            We’re narrative architects at heart, strategists by discipline,
-            culture-watchers in practice, and integrated at our core.
+            We’re brand builders at heart, creators by design, tech
+            enthusiasts in practice, and integrated at our core.
           </p>
 
           <p className="mt-6 max-w-2xl text-sm leading-[1.7] text-ink/68 sm:text-base">
-            We’re on a mission to bring razor-sharp storytelling and earned
-            credibility to ambitious brands worldwide. Driven by curiosity and
-            measurable commercial impact, our in-house publicists, creative
-            directors, and digital leads push the boundaries of communications
-            to put your brand on the global stage.
+            We’re on a mission to turn bold creative energy into measurable
+            impact for your business. Working alongside in-house specialists,
+            designers, and digital strategists, we push the boundaries of brand
+            building to put your story on the global stage.
           </p>
 
           <div className="mt-9">

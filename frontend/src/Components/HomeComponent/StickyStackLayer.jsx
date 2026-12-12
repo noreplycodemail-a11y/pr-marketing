@@ -55,7 +55,7 @@ const StickyStackLayer = ({ zIndex = 20, topShadow = true, className = '', child
       ref={layerRef}
       data-sticky-enabled={stickyEnabled}
       style={{ zIndex }}
-      className={`sticky-stack-layer ${topShadow ? 'shadow-[0_-24px_60px_-18px_rgba(23,40,38,0.32)]' : ''} ${className}`}
+      className={`sticky-stack-layer ${topShadow ? 'shadow-[0_-24px_60px_-18px_rgba(11,25,54,0.32)]' : ''} ${className}`}
     >
       {children}
     </div>

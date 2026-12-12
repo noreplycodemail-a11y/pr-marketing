@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi'
 import { Link, NavLink } from 'react-router-dom'
+import ccwsLogo from '../assets/ccws-academy-logo.png'
 
 const navLinks = [
   { index: '01', label: 'Home', to: '/' },
@@ -20,19 +21,19 @@ const NavActiveEmblem = ({ to, className = '' }) => {
         <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" className={className}>
           <path
             d="M4.5 13.5L14 5L23.5 13.5V22.5C23.5 23.33 22.83 24 22 24H6C5.17 24 4.5 23.33 4.5 22.5V13.5Z"
-            fill="#AFE2CA"
-            stroke="#172826"
+            fill="#FFA646"
+            stroke="#0B1936"
             strokeWidth="2"
             strokeLinejoin="round"
           />
           <path
             d="M11 24V16.5H17V24"
-            fill="#F5F3ED"
-            stroke="#172826"
+            fill="#F7F9FC"
+            stroke="#0B1936"
             strokeWidth="2"
             strokeLinejoin="round"
           />
-          <circle cx="22.5" cy="6.5" r="2" fill="#176253" />
+          <circle cx="22.5" cy="6.5" r="2" fill="#1D4ED8" />
         </svg>
       )
 
@@ -41,12 +42,12 @@ const NavActiveEmblem = ({ to, className = '' }) => {
         <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" className={className}>
           <path
             d="M14 3.5L16.7 11.3L24.5 14L16.7 16.7L14 24.5L11.3 16.7L3.5 14L11.3 11.3L14 3.5Z"
-            fill="#AFE2CA"
-            stroke="#172826"
+            fill="#FFA646"
+            stroke="#0B1936"
             strokeWidth="2"
             strokeLinejoin="round"
           />
-          <circle cx="22.5" cy="6" r="2.2" fill="#176253" />
+          <circle cx="22.5" cy="6" r="2.2" fill="#1D4ED8" />
         </svg>
       )
 
@@ -59,18 +60,18 @@ const NavActiveEmblem = ({ to, className = '' }) => {
             width="20"
             height="14"
             rx="2.5"
-            fill="#F5F3ED"
-            stroke="#172826"
+            fill="#F7F9FC"
+            stroke="#0B1936"
             strokeWidth="2"
           />
           <path
             d="M4 10L6.5 4.5L23.5 7.5L21 12.5"
-            fill="#AFE2CA"
-            stroke="#172826"
+            fill="#FFA646"
+            stroke="#0B1936"
             strokeWidth="2"
             strokeLinejoin="round"
           />
-          <path d="M11.5 14.5L17.5 17.5L11.5 20.5V14.5Z" fill="#176253" />
+          <path d="M11.5 14.5L17.5 17.5L11.5 20.5V14.5Z" fill="#1D4ED8" />
         </svg>
       )
 
@@ -79,18 +80,18 @@ const NavActiveEmblem = ({ to, className = '' }) => {
         <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" className={className}>
           <path
             d="M14 4.5C9.86 4.5 6.5 7.86 6.5 12C6.5 14.62 7.84 16.93 9.88 18.28C10.35 18.59 10.65 19.1 10.65 19.66V21H17.35V19.66C17.35 19.1 17.65 18.59 18.12 18.28C20.16 16.93 21.5 14.62 21.5 12C21.5 7.86 18.14 4.5 14 4.5Z"
-            fill="#AFE2CA"
-            stroke="#172826"
+            fill="#FFA646"
+            stroke="#0B1936"
             strokeWidth="2"
             strokeLinejoin="round"
           />
           <path
             d="M11.2 24H16.8"
-            stroke="#176253"
+            stroke="#1D4ED8"
             strokeWidth="2.2"
             strokeLinecap="round"
           />
-          <circle cx="14" cy="11.5" r="2" fill="#172826" />
+          <circle cx="14" cy="11.5" r="2" fill="#0B1936" />
         </svg>
       )
 
@@ -100,14 +101,14 @@ const NavActiveEmblem = ({ to, className = '' }) => {
         <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" className={className}>
           <path
             d="M24 5L4 13.2L11.8 16.2L15 23.8L24 5Z"
-            fill="#AFE2CA"
-            stroke="#172826"
+            fill="#FFA646"
+            stroke="#0B1936"
             strokeWidth="2"
             strokeLinejoin="round"
           />
           <path
             d="M24 5L11.8 16.2"
-            stroke="#176253"
+            stroke="#1D4ED8"
             strokeWidth="2"
             strokeLinecap="round"
           />
@@ -168,29 +169,24 @@ const Header = () => {
         Skip to main content
       </a>
 
-      {/* Clean White Top Bar: Bold Brand Left, Spacious Uppercase Nav Right */}
+      {/* Clean White Top Bar: CCWS Academy Brand Left, Spacious Uppercase Nav Right */}
       <div
         className={`relative z-50 border-b border-ink/8 bg-white/95 text-ink backdrop-blur-md transition-shadow duration-200 motion-reduce:transition-none ${
-          scrolled ? 'shadow-[0_10px_28px_-18px_rgba(23,40,38,0.22)]' : ''
+          scrolled ? 'shadow-[0_10px_28px_-18px_rgba(11,25,54,0.2)]' : ''
         }`}
       >
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-20">
-          {/* Left: Bold Geometric Agency Wordmark */}
+          {/* Left: CCWS Academy Logo */}
           <Link
             to="/"
             onClick={closeMenu}
-            className="group inline-flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            className="group inline-flex items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           >
-            <span
-              aria-hidden="true"
-              className="grid size-8 place-items-center rounded-full bg-ink text-mint transition-transform duration-300 group-hover:rotate-12 motion-reduce:transition-none"
-            >
-              <span className="font-serif text-base italic leading-none">V</span>
-            </span>
-            <span className="font-sans text-[1.45rem] font-bold tracking-[-0.03em] text-ink sm:text-[1.65rem]">
-              veridian
-              <span className="text-xs font-semibold tracking-normal text-brand">.pr</span>
-            </span>
+            <img
+              src={ccwsLogo}
+              alt="CCWS Academy"
+              className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-11 motion-reduce:transition-none"
+            />
           </Link>
 
           {/* Right: Spacious Uppercase Navigation */}
@@ -211,7 +207,7 @@ const Header = () => {
                       >
                         <NavActiveEmblem
                           to={to}
-                          className="nav-emblem-active size-5 drop-shadow-[0_2px_4px_rgba(23,40,38,0.16)]"
+                          className="nav-emblem-active size-5 drop-shadow-[0_2px_4px_rgba(11,25,54,0.16)]"
                         />
                       </span>
                     )}

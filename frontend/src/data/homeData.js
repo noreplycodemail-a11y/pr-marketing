@@ -25,6 +25,25 @@ export const pressRibbonBottom = [
   '94% CLIENT RETENTION',
 ]
 
+export const practiceStats = [
+  {
+    value: '140+',
+    label: 'Integrated Campaigns',
+  },
+  {
+    value: '42B+',
+    label: 'Earned Media Impressions',
+  },
+  {
+    value: '45+',
+    label: 'Strategists & Publicists',
+  },
+  {
+    value: '18+',
+    label: 'Sectors & Global Desks',
+  },
+]
+
 export const capabilities = [
   {
     index: '01',
@@ -105,6 +124,39 @@ export const caseStudies = [
     image: caseD2cImg,
     alt: 'Sculptural frosted amber and deep green glass skincare bottle on moss stone beside a botanical leaf',
   },
+  {
+    id: 'kairo-ai',
+    client: 'Kairo Labs',
+    sector: 'Tech & AI',
+    title: 'Enterprise AI Narrative & Category Benchmark',
+    story:
+      'Turned complex infrastructure launches into clear executive storytelling across global tech press.',
+    metric: '28 Global Briefings',
+    image: caseTechImg,
+    alt: 'Brushed aluminum ribbons catching soft light in a minimalist studio',
+  },
+  {
+    id: 'kestrel-fintech',
+    client: 'Kestrel Pay',
+    sector: 'Fintech Trust',
+    title: 'Series C Positioning & B2B Media Rollout',
+    story:
+      'Rebuilt investor and merchant confidence with data-led business features and founder commentary.',
+    metric: '4.1x Share of Voice',
+    image: caseFintechImg,
+    alt: 'Translucent glass cards and matte slate blocks on warm stone',
+  },
+  {
+    id: 'nordgrid-climate',
+    client: 'NordGrid Energy',
+    sector: 'Climate & ESG',
+    title: 'Clean Power Policy & Stakeholder Campaign',
+    story:
+      'Unified sustainability reporting and broadcast interviews across three European and Asian capitals.',
+    metric: '92% Positive Sentiment',
+    image: caseClimateImg,
+    alt: 'Aerial view of solar panel arrays and wind turbines along green coastal islands',
+  },
 ]
 
 export const methodologyPillars = [
@@ -132,6 +184,75 @@ export const impactMetrics = [
   { target: 42, suffix: 'B+', value: '42B+', label: 'Earned Impressions Across Global Press' },
   { target: 140, suffix: '+', value: '140+', label: 'Integrated PR & Brand Launches' },
   { target: 94, suffix: '%', value: '94%', label: 'Multi-Year Client Retention' },
+]
+
+export const agencyWings = [
+  {
+    index: '01',
+    name: 'Brand Studio',
+    tag: 'STRATEGY · EQUITY',
+    description:
+      'Having launched and built category-defining Indian and global brands, CCWS Brand Studio weaves data-backed positioning and memorable storytelling designed to earn lasting market trust.',
+    image: campaignPressImg,
+    alt: 'Hardcover brand strategy monographs and editorial print proofs on travertine stone',
+    imageHeight: 'h-40 lg:h-44',
+    to: '/services',
+  },
+  {
+    index: '02',
+    name: 'Creator Connect',
+    tag: 'INFLUENCERS · CULTURE',
+    description:
+      'Connecting ambitious brands with trusted digital creators through cultural intelligence. Our creator desk amplifies campaigns, sparks authentic conversation, and drives brand salience.',
+    image: campaignCreatorImg,
+    alt: 'Editorial production set with studio lighting and dark textured drape',
+    imageHeight: 'h-52 lg:h-60',
+    to: '/work',
+  },
+  {
+    index: '03',
+    name: 'Pulse Digital',
+    tag: 'FILMS · SOCIAL LAB',
+    description:
+      'The agile digital creative wing of CCWS Academy, built around fast, forward, and bold storytelling. We craft launch films, social ecosystems, and campaign moments people talk about.',
+    image: caseTechImg,
+    alt: 'Sculptural brushed metallic ribbons under clean architectural lighting',
+    imageHeight: 'h-28 lg:h-32',
+    to: '/work',
+  },
+  {
+    index: '04',
+    name: 'Global Press Desk',
+    tag: 'WORLDWIDE · PR',
+    description:
+      'Giving emerging challengers international reach across Mumbai, Bengaluru, and London through tier-one business media placements, founder profiling, and high-trust commentary.',
+    image: earnedPressImg,
+    alt: 'Broadsheet editorial newspapers and dark bound press portfolio on stone',
+    imageHeight: 'h-56 lg:h-64',
+    to: '/services',
+  },
+  {
+    index: '05',
+    name: 'Experiential',
+    tag: 'LAUNCHES · SPACES',
+    description:
+      'From invitation-only editorial showcases to flagship brand exhibitions, we engineer live launch experiences built for front-page photography and earned consumer advocacy.',
+    image: campaignLaunchImg,
+    alt: 'Minimalist architectural gallery arches and travertine display plinths',
+    imageHeight: 'h-40 lg:h-48',
+    to: '/work',
+  },
+  {
+    index: '06',
+    name: 'Growth Intel',
+    tag: 'ANALYTICS · IMPACT',
+    description:
+      'Uniting earned media authority with full-funnel telemetry—tracking share of voice, organic search velocity, and commercial demand across every integrated launch cycle.',
+    image: caseFintechImg,
+    alt: 'Translucent glass tiles and architectural blocks on sunlit travertine',
+    imageHeight: 'h-48 lg:h-56',
+    to: '/about',
+  },
 ]
 
 export const pressLedger = [
@@ -166,6 +287,47 @@ export const pressLedger = [
     sector: 'Agency Feature',
     image: earnedPressImg,
     alt: 'Editorial newsprint broadsheets and forest-green hardcover monograph on travertine stone',
+  },
+]
+
+export const trendingEditions = [
+  {
+    id: 'nutshell-dec',
+    tag: 'Nutshell',
+    titleLine1: 'Month In A Nutshell',
+    titleLine2: 'December Edition',
+    ctaLabel: 'Read the edition',
+    to: '/work',
+    cardVariant: 'sunburst-nutshell',
+    posterTitleTop: 'OUR MONTH',
+    posterTitleBottom: 'IN A NUTSHELL',
+    stamp: 'December Edition',
+  },
+  {
+    id: 'creator-brief',
+    tag: 'Culture Brief',
+    titleLine1: 'Creator Culture &',
+    titleLine2: 'Earned PR Report',
+    ctaLabel: 'Explore insights',
+    to: '/services',
+    cardVariant: 'cobalt-editorial',
+    posterTitleTop: 'CREATOR & PR',
+    posterTitleBottom: '2026 OUTLOOK',
+    stamp: 'Trend Dispatch',
+    image: campaignCreatorImg,
+  },
+  {
+    id: 'fintech-playbook',
+    tag: 'Playbook',
+    titleLine1: 'How Kestrel Pay Built',
+    titleLine2: '+340% Share of Voice',
+    ctaLabel: 'View case study',
+    to: '/work',
+    cardVariant: 'navy-playbook',
+    posterTitleTop: 'CATEGORY',
+    posterTitleBottom: 'PLAYBOOK',
+    stamp: 'Featured Case',
+    image: caseFintechImg,
   },
 ]
 
@@ -260,63 +422,78 @@ export const engagementFaqs = [
 export const partnerBrandSlots = [
   {
     id: 'slot-01',
-    front: { eyebrow: 'KESTREL', name: 'opus', sub: 'ENTERPRISE PAY', variant: 'dots-mark' },
-    back: { eyebrow: 'MONOLITH', name: 'forma', sub: 'DESIGN PRESS', variant: 'dots-mark' },
+    front: { name: 'VECTRA', sub: 'INFRA GRID', variant: 'highway-crest', primary: '#1D4ED8', accent: '#F59E0B' },
+    back: { name: 'SOLARIX', sub: 'POWER CORP', variant: 'highway-crest', primary: '#0369A1', accent: '#F97316' },
   },
   {
     id: 'slot-02',
-    front: { name: 'avartana', sub: 'Culinary & Hospitality', variant: 'flourish-serif' },
-    back: { name: 'solenne', sub: 'Architectural Maison', variant: 'flourish-serif' },
+    front: { name: 'Aurelia & Co.', variant: 'script-crimson', color: '#DC2626' },
+    back: { name: 'Solenne Maison', variant: 'script-crimson', color: '#BE123C' },
   },
   {
     id: 'slot-03',
-    front: { eyebrow: 'NordGrid', name: 'MAX POWER', sub: '', variant: 'condensed-stack' },
-    back: { eyebrow: 'Quarry', name: 'CORE TECH', sub: '', variant: 'condensed-stack' },
+    front: { lead: 'NAT', rest: 'HEALTH', sub: 'Healthcare Collective', variant: 'dual-tone-split', leadColor: '#EA580C', restColor: '#1E3A8A' },
+    back: { lead: 'FIN', rest: 'PULSE', sub: 'Enterprise Ledger', variant: 'dual-tone-split', leadColor: '#F97316', restColor: '#1D4ED8' },
   },
   {
     id: 'slot-04',
-    front: { name: 'SPECTA', sub: 'QUARTZ SURFACES', variant: 'crest-top' },
-    back: { name: 'AURUM', sub: 'CAPITAL PARTNERS', variant: 'crest-top' },
+    front: { name: 'FORTIS', variant: 'mosaic-burst', color: '#E11D48' },
+    back: { name: 'PRISMA', variant: 'mosaic-burst', color: '#1D4ED8' },
   },
   {
     id: 'slot-05',
-    front: { name: 'ample', sub: '', variant: 'ribbon-inline' },
-    back: { name: 'vela', sub: '', variant: 'ribbon-inline' },
+    front: { name: 'Apex Council', variant: 'seal-crest', gold: '#D97706', text: '#1E3A8A' },
+    back: { name: 'Civic Guild', variant: 'seal-crest', gold: '#EA580C', text: '#0B1936' },
   },
   {
     id: 'slot-06',
-    front: { eyebrow: 'BOTANICA', name: 'Solenne', sub: '', variant: 'oval-heritage' },
-    back: { eyebrow: 'SAFFRON', name: 'Aurelia', sub: '', variant: 'oval-heritage' },
+    front: { name: 'reckitt', variant: 'magenta-swirl', color: '#EC0064' },
+    back: { name: 'velvet', variant: 'magenta-swirl', color: '#DB2777' },
   },
   {
     id: 'slot-07',
-    front: { name: 'FORGE', sub: 'VENTURES', variant: 'emblem-stacked' },
-    back: { name: 'VERTEX', sub: 'SYSTEMS', variant: 'emblem-stacked' },
+    front: { name: 'kestrel', variant: 'smile-curve', text: '#0F172A', curve: '#FF9900' },
+    back: { name: 'monolith', variant: 'smile-curve', text: '#0B1936', curve: '#F97316' },
   },
   {
     id: 'slot-08',
-    front: { name: 'Ovea', sub: 'CARE LABS', variant: 'calligraphic-wing' },
-    back: { name: 'Kora', sub: 'ATELIER', variant: 'calligraphic-wing' },
+    front: { name: 'PHILIPS', variant: 'bold-cobalt', color: '#0B5ED7' },
+    back: { name: 'VERTEX', variant: 'bold-cobalt', color: '#1D4ED8' },
   },
   {
     id: 'slot-09',
-    front: { name: 'Noor', sub: 'for future craft', variant: 'script-spark' },
-    back: { name: 'Boreal', sub: 'woven heritage', variant: 'script-spark' },
+    front: { left: 'Ch', right: 'ldFund', sub: 'Alliance', variant: 'emerald-emblem', accent: '#16A34A' },
+    back: { left: 'Gr', right: 'enPeak', sub: 'Climate', variant: 'emerald-emblem', accent: '#059669' },
   },
   {
     id: 'slot-10',
-    front: { badge: 'H', name: 'HAUSER', sub: 'Germany', variant: 'boxed-italic' },
-    back: { badge: 'K', name: 'KAIRO', sub: 'Zurich', variant: 'boxed-italic' },
+    front: { name: 'SAMSUNG', variant: 'athletic-navy', color: '#1428A0' },
+    back: { name: 'NORDGRID', variant: 'athletic-navy', color: '#1E40AF' },
   },
   {
     id: 'slot-11',
-    front: { name: 'KAABIL', sub: 'brand ready', variant: 'slash-dynamic' },
-    back: { name: 'MERIDIAN', sub: 'bio science', variant: 'slash-dynamic' },
+    front: { lead: 'i', rest: 'ntel', variant: 'cyan-block-dot', text: '#0068B5', dot: '#00C7FD' },
+    back: { lead: 'k', rest: 'airo', variant: 'cyan-block-dot', text: '#1D4ED8', dot: '#FF8A2B' },
   },
   {
     id: 'slot-12',
-    front: { name: 'Episol', sub: '™', variant: 'outline-display' },
-    back: { name: 'Vespera', sub: '™', variant: 'outline-display' },
+    front: { lines: ['The', 'Meridian', 'Foundation'], variant: 'teal-globe', color: '#115E59' },
+    back: { lines: ['The', 'Boreal', 'Collective'], variant: 'teal-globe', color: '#0F766E' },
+  },
+  {
+    id: 'slot-13',
+    front: { name: 'VISTARA', variant: 'plum-gold-seal', bg: '#4C1D4B', gold: '#EAB308' },
+    back: { name: 'SOLENNE', variant: 'plum-gold-seal', bg: '#1E3A8A', gold: '#F59E0B' },
+  },
+  {
+    id: 'slot-14',
+    front: { variant: 'overlapping-orbs', left: '#EB001B', right: '#F79E1B', name: 'kestrelpay' },
+    back: { variant: 'overlapping-orbs', left: '#1D4ED8', right: '#FF7A00', name: 'ccwspay' },
+  },
+  {
+    id: 'slot-15',
+    front: { name: 'vmware', variant: 'slate-interlock', color: '#64748B', accent: '#0EA5E9' },
+    back: { name: 'quarry', variant: 'slate-interlock', color: '#475569', accent: '#F97316' },
   },
 ]
 

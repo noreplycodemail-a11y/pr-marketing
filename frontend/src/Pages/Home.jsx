@@ -7,8 +7,8 @@ import EngagementFaqSection from '../Components/HomeComponent/EngagementFaqSecti
 import HeroSection from '../Components/HomeComponent/HeroSection'
 import MethodologySection from '../Components/HomeComponent/MethodologySection'
 import PressAndImpactSection from '../Components/HomeComponent/PressAndImpactSection'
-import StudioFootprintSection from '../Components/HomeComponent/StudioFootprintSection'
 import StickyStackLayer from '../Components/HomeComponent/StickyStackLayer'
+import StudioFootprintSection from '../Components/HomeComponent/StudioFootprintSection'
 import WhatDefinesUsSection from '../Components/HomeComponent/WhatDefinesUsSection'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
@@ -20,31 +20,50 @@ const Home = () => {
       {/* 1. Sticky Full-Bleed Typographic Hero */}
       <HeroSection />
 
-      {/* 2. Solid Overlapping Content Flow with Distinct Section Layouts & Scroll Motion */}
+      {/* 2. Stacked Sticky Overlap Deck: Each Section Slides Smoothly Over the Previous One */}
       <div
         data-hero-overlap="true"
-        className="relative z-20 overflow-x-clip bg-paper shadow-[0_-24px_60px_-15px_rgba(23,40,38,0.42)]"
+        className="relative z-20 overflow-x-clip bg-paper shadow-[0_-24px_60px_-15px_rgba(11,25,54,0.42)]"
       >
-        <CapabilitiesSection />
-        <WhatDefinesUsSection />
+        <StickyStackLayer zIndex={10} topShadow={false}>
+          <CapabilitiesSection />
+        </StickyStackLayer>
 
-        {/* Sticky Campaigns Stage Covered by Press & Impact on Scroll */}
-        <div className="relative">
-          <StickyStackLayer zIndex={10} topShadow={false}>
-            <CampaignsSection />
-          </StickyStackLayer>
+        <StickyStackLayer zIndex={20}>
+          <WhatDefinesUsSection />
+        </StickyStackLayer>
 
-          <div className="relative z-20 bg-paper shadow-[0_-24px_60px_-15px_rgba(23,40,38,0.42)]">
-            <PressAndImpactSection />
-          </div>
+        <StickyStackLayer zIndex={30}>
+          <CampaignsSection />
+        </StickyStackLayer>
+
+        <StickyStackLayer zIndex={40}>
+          <PressAndImpactSection />
+        </StickyStackLayer>
+
+        <StickyStackLayer zIndex={50}>
+          <ConnectCardsSection />
+        </StickyStackLayer>
+
+        <StickyStackLayer zIndex={60}>
+          <MethodologySection />
+        </StickyStackLayer>
+
+        <StickyStackLayer zIndex={70}>
+          <ClientVoicesSection />
+        </StickyStackLayer>
+
+        <StickyStackLayer zIndex={80}>
+          <StudioFootprintSection />
+        </StickyStackLayer>
+
+        <StickyStackLayer zIndex={90}>
+          <EngagementFaqSection />
+        </StickyStackLayer>
+
+        <div className="relative z-[100] shadow-[0_-24px_60px_-18px_rgba(11,25,54,0.34)]">
+          <CtaSection />
         </div>
-
-        <ConnectCardsSection />
-        <MethodologySection />
-        <ClientVoicesSection />
-        <StudioFootprintSection />
-        <EngagementFaqSection />
-        <CtaSection />
       </div>
     </div>
   )
