@@ -61,6 +61,15 @@ const HeroSection = () => {
     }
   }
 
+  const scrollToNextSection = () => {
+    const heroHeight = heroRef.current ? heroRef.current.offsetHeight : window.innerHeight
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({
+      top: heroHeight,
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    })
+  }
+
   return (
     <section
       ref={heroRef}
@@ -104,13 +113,14 @@ const HeroSection = () => {
           earned trust, and lasting momentum.
         </p>
 
-        <a
-          href="#selected-work"
-          aria-label="Scroll to selected work"
-          className="hero-enter-delay-2 mt-9 grid size-11 place-items-center rounded-full border border-paper/40 bg-ink/40 text-paper backdrop-blur-md transition-colors hover:border-mint hover:bg-mint hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint"
+        <button
+          type="button"
+          onClick={scrollToNextSection}
+          aria-label="Scroll to next section"
+          className="hero-enter-delay-2 mt-9 grid size-11 cursor-pointer place-items-center rounded-full border border-paper/40 bg-ink/40 text-paper backdrop-blur-md transition-colors hover:border-mint hover:bg-mint hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mint"
         >
           <FiArrowDown aria-hidden="true" className="size-4" />
-        </a>
+        </button>
       </div>
 
       {/* Subtle accessible video pause/play control (WCAG 2.2.2) */}

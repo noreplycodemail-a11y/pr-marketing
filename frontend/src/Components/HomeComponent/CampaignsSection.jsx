@@ -29,7 +29,7 @@ const CampaignsSection = ({ activeSector, onSectorChange }) => {
   }
 
   return (
-    <section id="selected-work" className="relative overflow-x-clip bg-[#EFECE3] pt-20 pb-12 lg:pt-24 lg:pb-16">
+    <section className="relative overflow-x-clip bg-[#EFECE3] pt-20 pb-12 lg:pt-24 lg:pb-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header + Underlined Sector Tabs (no pill badges) */}
         <div className="reveal-on-scroll flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

@@ -153,12 +153,16 @@ const Footer = () => {
             </a>
           </div>
 
-          <a
-            href="#main-content"
-            className="w-fit rounded-sm transition-colors hover:text-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint md:justify-self-end"
+          <button
+            type="button"
+            onClick={() => {
+              const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' })
+            }}
+            className="w-fit cursor-pointer rounded-sm transition-colors hover:text-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint md:justify-self-end"
           >
             Back to top ↑
-          </a>
+          </button>
         </div>
       </div>
     </footer>
