@@ -1,0 +1,191 @@
+import campaignCreatorImg from '../assets/campaign-creator.jpg'
+import campaignLaunchImg from '../assets/campaign-launch.jpg'
+import campaignPressImg from '../assets/campaign-press.jpg'
+import caseFintechImg from '../assets/case-fintech.jpg'
+import heroPrStudioImg from '../assets/hero-pr-studio.jpg'
+import methodologyPrImg from '../assets/methodology-pr-marketing.jpg'
+
+export const serviceDisciplines = [
+  {
+    id: 'strategic-pr',
+    index: '01',
+    shortLabel: 'Strategic PR',
+    title: 'Strategic PR & Tier-1 Media Relations',
+    summary:
+      'Editorial storytelling, executive positioning, and business press placements engineered to establish undisputed category authority.',
+    deliverables: [
+      'Category narrative & founder point-of-view architecture',
+      'Tier-1 business, tech & lifestyle media briefings',
+      'Series funding & flagship milestone press rollouts',
+      'Monthly share-of-voice & sentiment attribution',
+    ],
+    metric: '45+ Tier-1 Placements / Launch',
+    cadence: '2-Week Sprint Kickoff',
+    image: campaignPressImg,
+    alt: 'Hardcover brand books and printed editorial proofs on travertine stone',
+  },
+  {
+    id: 'brand-campaigns',
+    index: '02',
+    shortLabel: 'Brand Campaigns',
+    title: 'Integrated Brand & Launch Campaigns',
+    summary:
+      'Cross-channel flagship launches connecting earned media buzz, architectural pop-ups, and digital storytelling under one bold idea.',
+    deliverables: [
+      'Campaign visual concept & launch creative direction',
+      'Experiential press previews & flagship exhibitions',
+      'Multi-channel rollout calendars across press & social',
+      'Retail & consumer media gifting programs',
+    ],
+    metric: '18M+ Average Launch Reach',
+    cadence: '4–6 Week Launch Window',
+    image: campaignLaunchImg,
+    alt: 'Minimalist architectural gallery arches and exhibition plinths',
+  },
+  {
+    id: 'creator-social',
+    index: '03',
+    shortLabel: 'Creator & Film',
+    title: 'Creator Culture, Brand Films & Social Lab',
+    summary:
+      'High-trust creator collaborations, documentary founder films, and fast-moving social campaigns crafted for organic shareability.',
+    deliverables: [
+      'Curated creator & cultural tastemaker rosters',
+      'Founder documentary & product launch films',
+      'Real-time newsroom & cultural moment jacking',
+      'Full-funnel organic discovery & search lift',
+    ],
+    metric: '3.2x Inbound Pipeline Lift',
+    cadence: 'Always-On Studio Pod',
+    image: campaignCreatorImg,
+    alt: 'Production cinema camera and key light setup in studio',
+  },
+  {
+    id: 'corporate-counsel',
+    index: '04',
+    shortLabel: 'Crisis & Growth',
+    title: 'Corporate Reputation, Policy & Crisis Counsel',
+    summary:
+      'Senior stakeholder counsel, rapid-response newsroom preparedness, and enterprise trust systems for high-stakes inflection points.',
+    deliverables: [
+      '24/7 crisis simulation & rapid-response playbooks',
+      'Media training for founders & C-suite spokespersons',
+      'Policy, ESG & institutional stakeholder briefings',
+      'Cross-border communications across IN, UK & APAC',
+    ],
+    metric: '94% Multi-Year Retention',
+    cadence: 'Dedicated Senior Desk',
+    image: caseFintechImg,
+    alt: 'Architectural emerald glass tiles and dark slate blocks on stone',
+  },
+]
+
+export const sprintStages = [
+  {
+    step: 'WEEK 01–02',
+    title: 'Listen & Audit',
+    summary: 'Deep competitor share-of-voice mapping, journalist sentiment check, and narrative gap discovery.',
+  },
+  {
+    step: 'WEEK 03',
+    title: 'Story & Asset Kit',
+    summary: 'Message pillars, press-ready founder essays, creator moodboards, and visual campaign kits.',
+  },
+  {
+    step: 'WEEK 04–06',
+    title: 'Multi-Channel Surge',
+    summary: 'Coordinated tier-1 embargoes, creator premieres, and experiential showcases firing together.',
+  },
+  {
+    step: 'ONGOING',
+    title: 'Compound Proof',
+    summary: 'Weekly press velocity telemetry, search demand attribution, and next-wave cultural hooks.',
+  },
+]
+
+export const workHighlightsTicker = [
+  '45+ TIER-1 PLACEMENTS',
+  '18M+ LAUNCH REACH',
+  '+340% SHARE OF VOICE',
+  '3.2X INBOUND PIPELINE',
+  '92% POSITIVE SENTIMENT',
+  'MUMBAI · BENGALURU · LONDON',
+]
+
+export const aboutCulturePillars = [
+  {
+    index: '01',
+    title: 'Brand Builders First',
+    summary: 'We treat every client brief like our own category-defining company launch—no generic PR templates.',
+    theme: 'bg-brand text-white',
+    accent: 'text-[#FFD8AD]',
+  },
+  {
+    index: '02',
+    title: 'Earned Over Bought',
+    summary: 'Credibility sticks when editors, creators, and customers choose to share your story organically.',
+    theme: 'bg-mint text-ink',
+    accent: 'text-ink/80',
+  },
+  {
+    index: '03',
+    title: 'Tech Meets Craft',
+    summary: 'Data-backed trend radar meets cinema-grade production and crisp editorial typography.',
+    theme: 'bg-ink text-paper',
+    accent: 'text-mint',
+  },
+  {
+    index: '04',
+    title: 'Senior-Led Always',
+    summary: 'Every pitch, film frame, and crisis briefing is guided directly by veteran strategists from day one.',
+    theme: 'bg-forest text-paper',
+    accent: 'text-mint',
+  },
+]
+
+export const aboutStudioDesks = [
+  {
+    city: 'Mumbai',
+    zone: 'IST · UTC+5:30',
+    headline: 'Capital Markets, Consumer Brands & National Business Press',
+    summary:
+      'Our flagship newsroom leading national editorial campaigns, luxury retail unveilings, and founder reputation programs.',
+    address: 'Lower Parel Creative District, Mumbai',
+    image: heroPrStudioImg,
+    alt: 'CCWS Academy strategists collaborating inside the Mumbai studio',
+  },
+  {
+    city: 'Bengaluru',
+    zone: 'IST · UTC+5:30',
+    headline: 'Deep Tech, SaaS Narratives & AI Category Leadership',
+    summary:
+      'Dedicated enterprise storytelling pod translating complex product breakthroughs into headlines for global tech buyers and VCs.',
+    address: 'Indiranagar 100 Feet Road, Bengaluru',
+    image: methodologyPrImg,
+    alt: 'Strategists reviewing campaign analytics and storyboards in Bengaluru',
+  },
+  {
+    city: 'London',
+    zone: 'GMT · UTC+0',
+    headline: 'Global Editorial Desk & Cross-Border Market Entry',
+    summary:
+      'Bridging South Asian and European media ecosystems for founders expanding across international press and cultural hubs.',
+    address: 'Clerkenwell Design Quarter, London',
+    image: campaignLaunchImg,
+    alt: 'Minimalist architectural gallery and press showcase space in London',
+  },
+]
+
+export const contactEngagementScopes = [
+  { id: 'launch-sprint', label: '90-Day Brand Launch Sprint' },
+  { id: 'pr-retainer', label: 'Integrated PR & Media Retainer' },
+  { id: 'creator-film', label: 'Creator & Brand Film Campaign' },
+  { id: 'crisis-exec', label: 'Executive & Crisis Counsel' },
+]
+
+export const contactServiceOptions = [
+  { id: 'svc-pr', label: 'Strategic PR & Media' },
+  { id: 'svc-brand', label: 'Brand Launch Campaigns' },
+  { id: 'svc-creator', label: 'Creator & Social Films' },
+  { id: 'svc-intel', label: 'Analytics & Category Audit' },
+]

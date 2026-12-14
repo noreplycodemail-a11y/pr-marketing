@@ -10,11 +10,8 @@ import PressAndImpactSection from '../Components/HomeComponent/PressAndImpactSec
 import StickyStackLayer from '../Components/HomeComponent/StickyStackLayer'
 import StudioFootprintSection from '../Components/HomeComponent/StudioFootprintSection'
 import WhatDefinesUsSection from '../Components/HomeComponent/WhatDefinesUsSection'
-import { useScrollReveal } from '../hooks/useScrollReveal'
 
 const Home = () => {
-  useScrollReveal()
-
   return (
     <div className="relative">
       {/* 1. Sticky Full-Bleed Typographic Hero */}

@@ -27,18 +27,26 @@ export const pressRibbonBottom = [
 
 export const practiceStats = [
   {
+    target: 140,
+    suffix: '+',
     value: '140+',
     label: 'Integrated Campaigns',
   },
   {
+    target: 42,
+    suffix: 'B+',
     value: '42B+',
     label: 'Earned Media Impressions',
   },
   {
+    target: 45,
+    suffix: '+',
     value: '45+',
     label: 'Strategists & Publicists',
   },
   {
+    target: 18,
+    suffix: '+',
     value: '18+',
     label: 'Sectors & Global Desks',
   },

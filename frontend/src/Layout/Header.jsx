@@ -5,9 +5,10 @@ import ccwsLogo from '../assets/ccws-academy-logo.png'
 
 const navLinks = [
   { index: '01', label: 'Home', to: '/' },
+  { index: '04', label: 'About', to: '/about' },
   { index: '02', label: 'Services', to: '/services' },
   { index: '03', label: 'Our Work', to: '/work' },
-  { index: '04', label: 'About', to: '/about' },
+ 
   { index: '05', label: 'Contact Us', to: '/contact' },
 ]
 
@@ -118,7 +119,7 @@ const NavActiveEmblem = ({ to, className = '' }) => {
 }
 
 const desktopLinkClasses = ({ isActive }) =>
-  `relative inline-flex items-center whitespace-nowrap rounded-sm px-2.5 pt-3 pb-1.5 text-xs font-medium tracking-[0.12em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand lg:px-3 lg:text-[13px] ${
+  `group/nav relative inline-flex items-center whitespace-nowrap rounded-sm px-2.5 pt-3 pb-1.5 text-xs font-medium tracking-[0.12em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand lg:px-3 lg:text-[13px] ${
     isActive
       ? 'font-semibold text-brand after:scale-x-100'
       : 'text-ink/80 hover:text-brand after:scale-x-0 hover:after:scale-x-100'
@@ -200,17 +201,19 @@ const Header = () => {
               >
                 {({ isActive }) => (
                   <>
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2"
-                      >
-                        <NavActiveEmblem
-                          to={to}
-                          className="nav-emblem-active size-5 drop-shadow-[0_2px_4px_rgba(11,25,54,0.16)]"
-                        />
-                      </span>
-                    )}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 transition-[opacity,transform] duration-250 ease-out motion-reduce:transition-none ${
+                        isActive
+                          ? 'translate-y-0 scale-100 opacity-100'
+                          : 'translate-y-2 scale-75 opacity-0 group-hover/nav:translate-y-0 group-hover/nav:scale-100 group-hover/nav:opacity-100 group-focus-visible/nav:translate-y-0 group-focus-visible/nav:scale-100 group-focus-visible/nav:opacity-100'
+                      }`}
+                    >
+                      <NavActiveEmblem
+                        to={to}
+                        className="nav-emblem-active size-5 drop-shadow-[0_2px_4px_rgba(11,25,54,0.16)]"
+                      />
+                    </span>
                     <span>{label}</span>
                   </>
                 )}

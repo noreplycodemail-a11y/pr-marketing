@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react'
 import heroPrStudioImg from '../../assets/hero-pr-studio.jpg'
+import metricsBgImg from '../../assets/metrics-bg.jpg'
 import { practiceStats } from '../../data/homeData'
+import { useCountUpMetrics } from '../../hooks/useCountUpMetrics'
 
 const clamp = (val, min, max) => Math.min(max, Math.max(min, val))
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3)
 
 const CapabilitiesSection = () => {
+  const { containerRef: statsBandRef, counts } = useCountUpMetrics(practiceStats)
   const stageRef = useRef(null)
   const frameRef = useRef(null)
   const imageRef = useRef(null)
@@ -95,8 +98,8 @@ const CapabilitiesSection = () => {
 
   return (
     <section className="relative overflow-x-clip bg-white pt-16 text-ink lg:pt-24">
-      {/* 1. Minimal Practice Statement + 4-Column Stat Strip */}
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      {/* 1. Minimal Practice Statement */}
+      <div className="mx-auto max-w-7xl px-5 pb-12 sm:px-8 lg:pb-16">
         <div className="reveal-on-scroll">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-8 bg-ink/30" />
@@ -113,27 +116,53 @@ const CapabilitiesSection = () => {
             rooted in strategy, precision storytelling, and cultural momentum.
           </h2>
         </div>
+      </div>
 
-        {/* 4-Column Hairline Divided Counters */}
-        <div className="mt-14 grid grid-cols-2 border-t border-ink/10 md:mt-16 md:grid-cols-4 md:divide-x md:divide-ink/10">
-          {practiceStats.map((stat) => (
-            <div
-              key={stat.label}
-              className="reveal-on-scroll group py-7 pr-4 transition-colors md:px-8 md:py-9 md:first:pl-0 md:last:pr-0"
-            >
-              <p className="font-display text-4xl font-medium tracking-tight text-ink transition-colors duration-200 group-hover:text-brand sm:text-5xl">
-                {stat.value}
-              </p>
-              <p className="mt-2 text-xs font-medium tracking-[0.06em] text-ink/60 uppercase">
-                {stat.label}
-              </p>
-            </div>
-          ))}
+      {/* 2. Fixed-Background Animated 4-Column Stats Parallax Band */}
+      <div
+        ref={statsBandRef}
+        style={{ backgroundImage: `url(${metricsBgImg})` }}
+        className="relative overflow-hidden bg-ink bg-cover bg-center bg-scroll py-16 text-paper md:bg-fixed lg:py-20"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-ink/78"
+        />
+        <div
+          aria-hidden="true"
+          className="bg-drift-slow pointer-events-none absolute -top-20 right-1/4 size-80 rounded-full bg-brand/30 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="bg-drift-reverse pointer-events-none absolute -bottom-20 left-1/5 size-72 rounded-full bg-mint/15 blur-3xl"
+        />
+
+        <div className="scroll-float-depth relative mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid grid-cols-2 gap-y-8 md:grid-cols-4 md:divide-x md:divide-paper/15">
+            {practiceStats.map((stat, idx) => (
+              <div
+                key={stat.label}
+                className="reveal-on-scroll group pr-4 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none md:px-8 md:first:pl-0 md:last:pr-0"
+              >
+                <p className="font-display text-4xl font-semibold tracking-tight text-mint transition-colors duration-200 group-hover:text-paper sm:text-5xl lg:text-[3.35rem]">
+                  {counts[idx]}
+                  {stat.suffix}
+                </p>
+                <span
+                  aria-hidden="true"
+                  className="mt-3 block h-0.5 w-8 origin-left bg-brand transition-all duration-300 group-hover:w-14 group-hover:bg-mint motion-reduce:transition-none"
+                />
+                <p className="mt-3 text-xs font-medium tracking-[0.08em] text-paper/80 uppercase">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* 2. Bottom-Up Scroll-Animated Studio Showcase Image */}
-      <div ref={stageRef} className="mt-4 overflow-hidden lg:mt-6">
+      {/* 3. Bottom-Up Scroll-Animated Studio Showcase Image */}
+      <div ref={stageRef} className="overflow-hidden">
         <div
           ref={frameRef}
           className="relative h-[380px] w-full overflow-hidden bg-forest will-change-[clip-path,transform] sm:h-[480px] lg:h-[580px]"

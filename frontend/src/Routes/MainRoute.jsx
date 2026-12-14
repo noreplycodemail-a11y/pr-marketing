@@ -1,14 +1,28 @@
-import { Link, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import { useScrollReveal } from '../hooks/useScrollReveal'
+import About from '../Pages/About'
+import Contact from '../Pages/Contact'
 import Home from '../Pages/Home'
+import Services from '../Pages/Services'
+import Work from '../Pages/Work'
 
 const MainRoute = () => {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [pathname])
+
+  useScrollReveal(pathname)
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      {/* <Route path="/about" element={<h1>About Us</h1>} />
-      <Route path="/services" element={<h1>Our Services</h1>} />
-      <Route path="/work" element={<h1>Our Work</h1>} />
-      <Route path="/contact" element={<h1>Contact Us</h1>} /> */}
+      <Route path="/services" element={<Services />} />
+      <Route path="/work" element={<Work />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/contact" element={<Contact />} />
 
       <Route
         path="*"
@@ -17,12 +31,12 @@ const MainRoute = () => {
             <p className="text-xs font-semibold tracking-[0.2em] text-brand uppercase">
               404 — Page Not Found
             </p>
-            <h1 className="mt-4 font-serif text-4xl tracking-tight text-ink sm:text-5xl">
+            <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
               This page is still <em className="italic text-brand">in the studio</em>.
             </h1>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/70">
-              We are currently crafting this section. Head back to the Veridian home page to
-              explore our integrated PR and marketing work.
+              We are currently crafting this section. Head back to the CCWS Academy home page to
+              explore our integrated PR and brand marketing work.
             </p>
             <Link
               to="/"
