@@ -108,10 +108,12 @@ const ProjectBriefForm = () => {
   }
 
   return (
-    <section className="relative overflow-x-clip bg-paper py-16 text-ink lg:py-24">
+    <section
+      id="project-brief-form"
+      className="relative overflow-x-clip bg-paper py-16 text-ink lg:py-24"
+    >
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
-        {/* Left: Studio Guidance Cards */}
-        <div className="space-y-6 lg:col-span-5">
+        <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
           <div className="reveal-from-left rounded-3xl border border-ink/10 bg-white p-7 shadow-sm sm:p-8">
             <p className="text-xs font-bold tracking-[0.2em] text-brand uppercase">
               Direct Desks
@@ -132,25 +134,48 @@ const ProjectBriefForm = () => {
                 <dt className="text-[11px] font-bold tracking-[0.14em] text-ink/55 uppercase">
                   New Business &amp; PR Briefs
                 </dt>
-                <dd className="mt-1 font-semibold text-brand">hello@ccwsacademy.com</dd>
+                <dd className="mt-1">
+                  <a
+                    href="mailto:hello@ccwsacademy.com"
+                    className="font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  >
+                    hello@ccwsacademy.com
+                  </a>
+                </dd>
               </div>
               <div>
                 <dt className="text-[11px] font-bold tracking-[0.14em] text-ink/55 uppercase">
                   Press &amp; Media Room
                 </dt>
-                <dd className="mt-1 font-semibold text-ink">press@ccwsacademy.com</dd>
+                <dd className="mt-1">
+                  <a
+                    href="mailto:press@ccwsacademy.com"
+                    className="font-semibold text-ink underline-offset-4 hover:text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  >
+                    press@ccwsacademy.com
+                  </a>
+                </dd>
               </div>
             </dl>
           </div>
 
-          <div className="reveal-from-left rounded-3xl bg-mint p-7 text-ink shadow-[8px_8px_0_#0B1936]">
+          <div className="reveal-from-left rounded-3xl border-2 border-ink bg-mint p-7 text-ink shadow-[8px_8px_0_#0B1936]">
             <p className="text-[11px] font-bold tracking-[0.18em] text-ink/75 uppercase">
               What Happens Next
             </p>
-            <ol className="mt-4 space-y-3 text-sm font-medium">
-              <li>01 · Senior strategist reviews your brief within 24 hours.</li>
-              <li>02 · 30-minute discovery call to align press &amp; brand scope.</li>
-              <li>03 · Tailored 90-day sprint roadmap &amp; timeline delivered.</li>
+            <ol className="mt-4 space-y-3">
+              <li className="flex items-start gap-3 rounded-xl border border-ink/10 bg-white/65 p-3 text-sm font-medium leading-relaxed">
+                <span className="font-display font-bold text-brand">01</span>
+                <span>Senior strategist reviews your brief within 24 hours.</span>
+              </li>
+              <li className="flex items-start gap-3 rounded-xl border border-ink/10 bg-white/65 p-3 text-sm font-medium leading-relaxed">
+                <span className="font-display font-bold text-brand">02</span>
+                <span>30-minute discovery call to align press &amp; brand scope.</span>
+              </li>
+              <li className="flex items-start gap-3 rounded-xl border border-ink/10 bg-white/65 p-3 text-sm font-medium leading-relaxed">
+                <span className="font-display font-bold text-brand">03</span>
+                <span>Tailored 90-day sprint roadmap &amp; timeline delivered.</span>
+              </li>
             </ol>
           </div>
         </div>

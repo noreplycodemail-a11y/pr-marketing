@@ -1,4 +1,4 @@
-import { FiClock, FiMail, FiMapPin } from 'react-icons/fi'
+import { FiArrowDownRight, FiClock, FiMail, FiMapPin } from 'react-icons/fi'
 
 const ContactHero = () => {
   return (
@@ -11,7 +11,7 @@ const ContactHero = () => {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid items-end gap-10 lg:grid-cols-12">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <p className="hero-enter text-xs font-bold tracking-[0.22em] text-mint uppercase">
               Start A Conversation
@@ -24,6 +24,16 @@ const ContactHero = () => {
               Share your launch timeline, sector challenge, or communications goal. Our senior
               leads respond with an actionable perspective within one business day.
             </p>
+            <a
+              href="#project-brief-form"
+              className="group mt-7 inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-ink transition-colors hover:bg-mint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <span>Tell Us About Your Project</span>
+              <FiArrowDownRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5 motion-reduce:transition-none"
+              />
+            </a>
           </div>
 
           <div className="hero-enter-delay-2 grid gap-3 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">

@@ -7,8 +7,8 @@ const Work = () => {
   return (
     <div className="relative overflow-x-clip bg-paper">
       <WorkHero />
-      <CaseArchiveGrid />
       <SpotlightMetricsStrip />
+      <CaseArchiveGrid />
       <CtaSection />
     </div>
   )

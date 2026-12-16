@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { FiArrowDown } from 'react-icons/fi'
 import campaignCreatorImg from '../../assets/campaign-creator.jpg'
@@ -90,8 +91,11 @@ const HeroSection = () => {
         : 'text-ink'
 
     return (
-      <button
+      <motion.button
         type="button"
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
+        transition={{ type: 'spring', stiffness: 420, damping: 28 }}
         onMouseEnter={() => setActiveCue(id)}
         onMouseLeave={() => setActiveCue(null)}
         onFocus={() => setActiveCue(id)}
@@ -101,7 +105,7 @@ const HeroSection = () => {
         className={`inline cursor-pointer rounded-sm border-0 bg-transparent p-0 align-baseline font-bold tracking-[-0.03em] decoration-2 underline-offset-[6px] transition-[color,text-decoration-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none ${underlineRule} ${stateTone}`}
       >
         {label}
-      </button>
+      </motion.button>
     )
   }
 
@@ -279,7 +283,10 @@ const HeroSection = () => {
                   activeCue === 'culture' ? 'text-mint' : hasActiveCue ? 'text-paper/45' : 'text-white'
                 }`}
               >
-                <path
+                <motion.path
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.75, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   d="M4 11C58 4 148 3 216 12"
                   fill="none"
                   stroke="currentColor"
@@ -300,8 +307,11 @@ const HeroSection = () => {
         </p>
 
         <div className="hero-enter-delay-2 mt-8 flex justify-center">
-          <button
+          <motion.button
             type="button"
+            whileHover={{ y: 3, scale: 1.06 }}
+            whileTap={{ scale: 0.94 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 24 }}
             onClick={scrollToNextSection}
             aria-label="Scroll to next section"
             className={`grid size-11 cursor-pointer place-items-center rounded-full border-2 backdrop-blur-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 ${
@@ -311,7 +321,7 @@ const HeroSection = () => {
             }`}
           >
             <FiArrowDown aria-hidden="true" className="size-4" />
-          </button>
+          </motion.button>
         </div>
       </div>
     </section>

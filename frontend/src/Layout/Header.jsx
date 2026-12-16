@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { useEffect, useId, useRef, useState } from 'react'
 import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi'
 import { Link, NavLink } from 'react-router-dom'
@@ -121,9 +122,9 @@ const NavActiveEmblem = ({ to, className = '' }) => {
 const desktopLinkClasses = ({ isActive }) =>
   `group/nav relative inline-flex items-center whitespace-nowrap rounded-sm px-2.5 pt-3 pb-1.5 text-xs font-medium tracking-[0.12em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand lg:px-3 lg:text-[13px] ${
     isActive
-      ? 'font-semibold text-brand after:scale-x-100'
-      : 'text-ink/80 hover:text-brand after:scale-x-0 hover:after:scale-x-100'
-  } after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-[2px] after:origin-left after:bg-brand after:transition-transform after:duration-200 motion-reduce:after:transition-none lg:after:inset-x-3`
+      ? 'font-semibold text-brand'
+      : 'text-ink/80 hover:text-brand'
+  }`
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -215,6 +216,14 @@ const Header = () => {
                       />
                     </span>
                     <span>{label}</span>
+                    {isActive && (
+                      <motion.span
+                        layoutId="header-active-underline"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        aria-hidden="true"
+                        className="absolute inset-x-2.5 bottom-0.5 h-[2px] rounded-full bg-brand lg:inset-x-3"
+                      />
+                    )}
                   </>
                 )}
               </NavLink>

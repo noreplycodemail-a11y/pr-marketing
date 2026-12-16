@@ -2,6 +2,8 @@ import campaignCreatorImg from '../assets/campaign-creator.jpg'
 import campaignLaunchImg from '../assets/campaign-launch.jpg'
 import campaignPressImg from '../assets/campaign-press.jpg'
 import caseFintechImg from '../assets/case-fintech.jpg'
+import caseTechImg from '../assets/case-tech.jpg'
+import earnedPressImg from '../assets/earned-press.jpg'
 import heroPrStudioImg from '../assets/hero-pr-studio.jpg'
 import methodologyPrImg from '../assets/methodology-pr-marketing.jpg'
 
@@ -173,6 +175,72 @@ export const aboutStudioDesks = [
     address: 'Clerkenwell Design Quarter, London',
     image: campaignLaunchImg,
     alt: 'Minimalist architectural gallery and press showcase space in London',
+  },
+]
+
+export const aboutCollectivePods = [
+  {
+    index: '01',
+    pod: 'Strategy & Narrative',
+    focus: 'Category Framing · Founder Voice',
+    summary: 'Architecting clear positioning frameworks before a single headline or campaign film goes live.',
+    image: campaignPressImg,
+    alt: 'Printed brand books and editorial proofs on warm stone table',
+  },
+  {
+    index: '02',
+    pod: 'Earned Press Desk',
+    focus: 'Business · Tech · Culture Media',
+    summary: 'Direct editorial relationships turning company milestones into front-page authority.',
+    image: earnedPressImg,
+    alt: 'Broadsheet newspapers and dark bound press monograph in studio daylight',
+  },
+  {
+    index: '03',
+    pod: 'Creator & Film Lab',
+    focus: 'Brand Films · Cultural Pods',
+    summary: 'Cinema-grade production crews and creator networks driving high-trust organic discovery.',
+    image: campaignCreatorImg,
+    alt: 'Production cinema camera and key lighting inside the creative studio',
+  },
+  {
+    index: '04',
+    pod: 'Growth Telemetry',
+    focus: 'Share of Voice · Search Lift',
+    summary: 'Connecting every earned mention and launch wave to measurable commercial momentum.',
+    image: caseTechImg,
+    alt: 'Brushed aluminum ribbons catching architectural blue and orange studio light',
+  },
+]
+
+export const aboutMilestones = [
+  {
+    year: '2021',
+    title: 'Studio Founded in Mumbai',
+    metric: '12 Founding Partners',
+    summary:
+      'Started with a focused senior editorial room determined to replace noisy PR blasts with sharp, story-first brand launches.',
+  },
+  {
+    year: '2023',
+    title: 'Creator & Film Wing Launched',
+    metric: '60+ Integrated Campaigns',
+    summary:
+      'Expanded into Bengaluru with in-house directors, designers, and cultural producers uniting earned press with social films.',
+  },
+  {
+    year: '2025',
+    title: 'Global Desk Opened in London',
+    metric: '42B+ Earned Impressions',
+    summary:
+      'Connected Indian founders and global enterprise challengers across UK, European, and Asian tier-one business publications.',
+  },
+  {
+    year: '2026',
+    title: 'CCWS Academy Collective',
+    metric: '140+ Launches & Counting',
+    summary:
+      'Bringing together 45+ strategists, creative technologists, and storytellers under one bold Royal Blue & Orange roof.',
   },
 ]
 

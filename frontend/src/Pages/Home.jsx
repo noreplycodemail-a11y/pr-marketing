@@ -39,7 +39,7 @@ const Home = () => {
         </StickyStackLayer>
 
         <StickyStackLayer zIndex={50}>
-          <ConnectCardsSection />
+          {/* <ConnectCardsSection /> */}
         </StickyStackLayer>
 
         <StickyStackLayer zIndex={60}>
@@ -51,11 +51,11 @@ const Home = () => {
         </StickyStackLayer>
 
         <StickyStackLayer zIndex={80}>
-          <StudioFootprintSection />
+          {/* <StudioFootprintSection /> */}
         </StickyStackLayer>
 
         <StickyStackLayer zIndex={90}>
-          <EngagementFaqSection />
+          {/* <EngagementFaqSection /> */}
         </StickyStackLayer>
 
         <div className="relative z-[100] shadow-[0_-24px_60px_-18px_rgba(11,25,54,0.34)]">
