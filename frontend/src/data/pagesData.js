@@ -257,3 +257,93 @@ export const contactServiceOptions = [
   { id: 'svc-creator', label: 'Creator & Social Films' },
   { id: 'svc-intel', label: 'Analytics & Category Audit' },
 ]
+
+export const workCampaignBreakdowns = [
+  {
+    id: 'solenne-breakdown',
+    client: 'Solenne Maison',
+    tag: 'Luxury & Cultural Launch',
+    metric: '18M+ Reach',
+    timeframe: '6-Week Sprint',
+    challenge:
+      'Entering a saturated luxury retail calendar without sounding like another paid showroom opening.',
+    strategy:
+      'Transformed a private travertine exhibition into an invite-only editorial preview for design critics and collectors.',
+    outcome:
+      'Secured 34 international design features, sold-out opening weekend previews, and 18M+ organic impressions.',
+    image: campaignLaunchImg,
+    alt: 'Minimalist architectural gallery arches prepared for Solenne Maison brand preview',
+  },
+  {
+    id: 'kairo-breakdown',
+    client: 'Kairo Labs',
+    tag: 'Enterprise AI Positioning',
+    metric: '28 Briefings',
+    timeframe: '8-Week Sprint',
+    challenge:
+      'Deep infrastructure benchmarks were too technical for mainstream business press and C-suite buyers.',
+    strategy:
+      'Reframed product velocity into an executive AI Readiness Index backed by crisp founder essays and live briefings.',
+    outcome:
+      '28 Tier-1 journalist briefings across IN, UK & US press, driving 2.9x enterprise inbound demo requests.',
+    image: caseTechImg,
+    alt: 'Brushed metallic studio sculpture representing Kairo Labs AI narrative',
+  },
+  {
+    id: 'kestrel-breakdown',
+    client: 'Kestrel Pay',
+    tag: 'Series C Trust Engine',
+    metric: '4.1x Voice',
+    timeframe: 'Quarter Rollout',
+    challenge:
+      'High-growth fintech needed institutional merchant trust and category authority ahead of expansion.',
+    strategy:
+      'Synchronized funding announcement embargoes with merchant impact films and regulatory thought leadership.',
+    outcome:
+      '4.1x share-of-voice surge against category peers and 92% positive sentiment across business publications.',
+    image: caseFintechImg,
+    alt: 'Translucent architectural glass and dark slate tiles representing fintech trust',
+  },
+]
+
+export const workRecognitionAwards = [
+  {
+    index: '01',
+    year: '2026',
+    title: 'Integrated Brand Launch of the Year',
+    body: 'South Asia PR & Creative Forum · Solenne Maison',
+    impact: '18M+ Earned Reach',
+  },
+  {
+    index: '02',
+    year: '2025',
+    title: 'Best Tech & AI Narrative Architecture',
+    body: 'Digital Comms Summit · Kairo Labs',
+    impact: '28 Global Briefings',
+  },
+  {
+    index: '03',
+    year: '2025',
+    title: 'Gold · Creator Culture & Film Lab',
+    body: 'Brand Storytelling Collective · Vela Studio',
+    impact: '3.2x Inbound Pipeline',
+  },
+  {
+    index: '04',
+    year: '2024',
+    title: 'Corporate Trust & Series C Counsel',
+    body: 'Financial Media Excellence · Kestrel Pay',
+    impact: '4.1x Share of Voice',
+  },
+]
+
+export const workMediaOutlets = [
+  'Vogue Business',
+  'Financial Times',
+  'Architectural Digest',
+  'TechCrunch',
+  'The Economic Times',
+  'Wallpaper*',
+  'Mint Lounge',
+  'Forbes India',
+]

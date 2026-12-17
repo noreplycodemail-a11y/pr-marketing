@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import metricsBgImg from '../../assets/metrics-bg.jpg'
 import { impactMetrics } from '../../data/homeData'
 import { useCountUpMetrics } from '../../hooks/useCountUpMetrics'
@@ -10,7 +11,7 @@ const SpotlightMetricsStrip = () => {
       ref={containerRef}
       style={{ backgroundImage: `url(${metricsBgImg})` }}
       aria-labelledby="work-impact-heading"
-      className="relative overflow-hidden bg-ink bg-cover bg-center py-20 text-paper lg:py-24"
+      className="relative overflow-hidden bg-ink bg-cover bg-center py-20 text-paper md:bg-fixed lg:py-24"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink/85" />
       <div
@@ -39,11 +40,16 @@ const SpotlightMetricsStrip = () => {
 
           <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
             {impactMetrics.map((metric, idx) => (
-              <article
+              <motion.article
                 key={metric.label}
-                className="reveal-on-scroll flex min-h-48 flex-col justify-between rounded-2xl border border-paper/15 bg-ink/55 p-5 backdrop-blur-sm transition-colors duration-300 hover:border-mint/60 hover:bg-ink/75 sm:p-6"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.36, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="flex min-h-48 flex-col justify-between rounded-2xl border border-paper/15 bg-ink/60 p-5 backdrop-blur-sm transition-colors duration-300 hover:border-mint/70 hover:bg-ink/80 sm:p-6"
               >
-                <span className="font-display text-xs font-semibold tracking-[0.16em] text-paper/55 uppercase">
+                <span className="font-display text-xs font-semibold tracking-[0.16em] text-paper/60 uppercase">
                   0{idx + 1} / Outcome
                 </span>
                 <div>
@@ -51,9 +57,9 @@ const SpotlightMetricsStrip = () => {
                     {counts[idx]}
                     {metric.suffix}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-paper/80">{metric.label}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/85">{metric.label}</p>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>
