@@ -5,6 +5,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 import About from '../Pages/About'
 import Contact from '../Pages/Contact'
 import Home from '../Pages/Home'
+import ServiceDetail from '../Pages/ServiceDetail'
 import Services from '../Pages/Services'
 import Work from '../Pages/Work'
 
@@ -29,6 +30,7 @@ const MainRoute = () => {
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/work" element={<Work />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />

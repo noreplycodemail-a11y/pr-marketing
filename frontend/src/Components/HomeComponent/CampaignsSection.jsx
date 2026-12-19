@@ -213,7 +213,7 @@ const CampaignsSection = () => {
           return (
             <Link
               key={study.id}
-              to="/work"
+              to={study.serviceTo}
               aria-label={`${line1} ${line2} — ${study.client}: ${study.title}`}
               className={`group relative flex min-h-[360px] w-[82vw] shrink-0 flex-col items-center justify-between bg-white px-7 py-14 text-center transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none sm:w-[46vw] md:w-[34vw] lg:min-h-[520px] lg:w-[27vw] lg:px-8 lg:py-20 ${theme.bg}`}
             >

@@ -96,6 +96,7 @@ export const caseStudies = [
     story:
       'Placed founder essays and print-led brand storytelling across leading business publications.',
     metric: '45 Tier-1 Features',
+    serviceTo: '/services/brand-studio',
     image: campaignPressImg,
     alt: 'Minimalist overhead editorial flat-lay of forest-green hardcover brand books, cream proofs, and a brass pen on travertine stone',
   },
@@ -107,6 +108,7 @@ export const caseStudies = [
     story:
       'Designed an invitation-only exhibition and earned media preview for editors and collectors.',
     metric: '18M+ Earned Reach',
+    serviceTo: '/services/experiential',
     image: campaignLaunchImg,
     alt: 'Minimalist luxury brand launch gallery with matte cream plaster arches, deep forest-green columns, and travertine plinths',
   },
@@ -118,6 +120,7 @@ export const caseStudies = [
     story:
       'Produced a documentary-style founder and creator campaign built for organic cultural reach.',
     metric: '3.2x Inbound Pipeline',
+    serviceTo: '/services/creator-connect',
     image: campaignCreatorImg,
     alt: 'Minimalist PR production studio with cinema camera, soft key light, and deep forest-green backdrop drape',
   },
@@ -129,6 +132,7 @@ export const caseStudies = [
     story:
       'Paired tactile print gifting with beauty editor briefings ahead of flagship retail rollout.',
     metric: '+340% Share of Voice',
+    serviceTo: '/services/creator-connect',
     image: caseD2cImg,
     alt: 'Sculptural frosted amber and deep green glass skincare bottle on moss stone beside a botanical leaf',
   },
@@ -140,6 +144,7 @@ export const caseStudies = [
     story:
       'Turned complex infrastructure launches into clear executive storytelling across global tech press.',
     metric: '28 Global Briefings',
+    serviceTo: '/services/pulse-digital',
     image: caseTechImg,
     alt: 'Brushed aluminum ribbons catching soft light in a minimalist studio',
   },
@@ -151,6 +156,7 @@ export const caseStudies = [
     story:
       'Rebuilt investor and merchant confidence with data-led business features and founder commentary.',
     metric: '4.1x Share of Voice',
+    serviceTo: '/services/global-press-desk',
     image: caseFintechImg,
     alt: 'Translucent glass cards and matte slate blocks on warm stone',
   },
@@ -162,6 +168,7 @@ export const caseStudies = [
     story:
       'Unified sustainability reporting and broadcast interviews across three European and Asian capitals.',
     metric: '92% Positive Sentiment',
+    serviceTo: '/services/growth-intel',
     image: caseClimateImg,
     alt: 'Aerial view of solar panel arrays and wind turbines along green coastal islands',
   },
@@ -197,6 +204,7 @@ export const impactMetrics = [
 export const agencyWings = [
   {
     index: '01',
+    slug: 'brand-studio',
     name: 'Brand Studio',
     tag: 'STRATEGY · EQUITY',
     description:
@@ -204,10 +212,11 @@ export const agencyWings = [
     image: campaignPressImg,
     alt: 'Hardcover brand strategy monographs and editorial print proofs on travertine stone',
     imageHeight: 'h-40 lg:h-44',
-    to: '/services',
+    to: '/services/brand-studio',
   },
   {
     index: '02',
+    slug: 'creator-connect',
     name: 'Creator Connect',
     tag: 'INFLUENCERS · CULTURE',
     description:
@@ -215,10 +224,11 @@ export const agencyWings = [
     image: campaignCreatorImg,
     alt: 'Editorial production set with studio lighting and dark textured drape',
     imageHeight: 'h-52 lg:h-60',
-    to: '/work',
+    to: '/services/creator-connect',
   },
   {
     index: '03',
+    slug: 'pulse-digital',
     name: 'Pulse Digital',
     tag: 'FILMS · SOCIAL LAB',
     description:
@@ -226,10 +236,11 @@ export const agencyWings = [
     image: caseTechImg,
     alt: 'Sculptural brushed metallic ribbons under clean architectural lighting',
     imageHeight: 'h-28 lg:h-32',
-    to: '/work',
+    to: '/services/pulse-digital',
   },
   {
     index: '04',
+    slug: 'global-press-desk',
     name: 'Global Press Desk',
     tag: 'WORLDWIDE · PR',
     description:
@@ -237,10 +248,11 @@ export const agencyWings = [
     image: earnedPressImg,
     alt: 'Broadsheet editorial newspapers and dark bound press portfolio on stone',
     imageHeight: 'h-56 lg:h-64',
-    to: '/services',
+    to: '/services/global-press-desk',
   },
   {
     index: '05',
+    slug: 'experiential',
     name: 'Experiential',
     tag: 'LAUNCHES · SPACES',
     description:
@@ -248,10 +260,11 @@ export const agencyWings = [
     image: campaignLaunchImg,
     alt: 'Minimalist architectural gallery arches and travertine display plinths',
     imageHeight: 'h-40 lg:h-48',
-    to: '/work',
+    to: '/services/experiential',
   },
   {
     index: '06',
+    slug: 'growth-intel',
     name: 'Growth Intel',
     tag: 'ANALYTICS · IMPACT',
     description:
@@ -259,7 +272,7 @@ export const agencyWings = [
     image: caseFintechImg,
     alt: 'Translucent glass tiles and architectural blocks on sunlit travertine',
     imageHeight: 'h-48 lg:h-56',
-    to: '/about',
+    to: '/services/growth-intel',
   },
 ]
 

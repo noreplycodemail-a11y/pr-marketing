@@ -347,3 +347,288 @@ export const workMediaOutlets = [
   'Mint Lounge',
   'Forbes India',
 ]
+
+export const serviceWingDetails = {
+  'brand-studio': {
+    headline: 'Positioning systems built for category leadership.',
+    heroStat: '45+',
+    heroStatLabel: 'Brand Narratives Shipped',
+    cadence: '4–6 Week Foundation Sprint',
+    idealFor: ['Series A–C Challengers', 'Rebranding Enterprises', 'Founder-Led D2C'],
+    deliverables: [
+      {
+        title: 'Category Narrative & Positioning',
+        detail: 'White-space mapping, sharpest competitive wedge, and unified verbal DNA across decks and press.',
+      },
+      {
+        title: 'Visual Identity & Print Craft',
+        detail: 'Editorial typography, tactile brand monographs, and crisp design systems built to stand apart.',
+      },
+      {
+        title: 'Executive Point-of-View Playbooks',
+        detail: 'Bylined essays, keynote storylines, and investor messaging ready for tier-one rooms.',
+      },
+      {
+        title: 'Go-To-Market Story Kits',
+        detail: 'Cross-channel launch assets connecting product truth with cultural relevance.',
+      },
+    ],
+    workflow: [
+      {
+        step: '01',
+        title: 'Audit Whitespace',
+        summary: 'Decode competitor sameness and uncover the cultural tension your brand can own.',
+      },
+      {
+        step: '02',
+        title: 'Architect Story',
+        summary: 'Write the core brand manifesto, visual language, and spokesperson narrative pillars.',
+      },
+      {
+        step: '03',
+        title: 'Deploy & Scale',
+        summary: 'Roll out across flagship press kits, digital surfaces, and internal brand teams.',
+      },
+    ],
+    caseProof: {
+      client: 'Aurelia Capital',
+      metric: '45 Tier-1 Features',
+      summary: 'Transformed an annual investment thesis into a celebrated hardcover monograph and business press wave.',
+    },
+  },
+  'creator-connect': {
+    headline: 'Trusted voices turning campaigns into culture.',
+    heroStat: '3.2x',
+    heroStatLabel: 'Organic Inbound Lift',
+    cadence: 'Monthly & Launch Pods',
+    idealFor: ['Consumer & Beauty', 'Lifestyle Tech', 'Culture-First Brands'],
+    deliverables: [
+      {
+        title: 'Curated Creator Intelligence',
+        detail: 'High-trust talent matching focused on genuine audience affinity over vanity reach.',
+      },
+      {
+        title: 'Editorial Seeding & Gifting',
+        detail: 'Bespoke unboxing moments and private studio previews engineered for authentic shares.',
+      },
+      {
+        title: 'Co-Created Documentary Stories',
+        detail: 'Long-form and short-form storytelling arcs featuring real founders and tastemakers.',
+      },
+      {
+        title: 'Sentiment & Salience Tracking',
+        detail: 'Real-time comment velocity, save rates, and organic search lift attribution.',
+      },
+    ],
+    workflow: [
+      {
+        step: '01',
+        title: 'Map Subcultures',
+        summary: 'Identify high-credibility voices shaping conversations inside your core buyer community.',
+      },
+      {
+        step: '02',
+        title: 'Co-Direct Briefs',
+        summary: 'Replace rigid scripts with sharp creative hooks that match each creator’s natural cadence.',
+      },
+      {
+        step: '03',
+        title: 'Amplify Momentum',
+        summary: 'Sync creator drops with earned press embargoes for compounded cultural reach.',
+      },
+    ],
+    caseProof: {
+      client: 'Vela Studio',
+      metric: '3.2x Inbound Pipeline',
+      summary: 'Paired 18 design and filmmaking creators with a founder mini-doc series driving organic discovery.',
+    },
+  },
+  'pulse-digital': {
+    headline: 'Fast, cinema-grade films and social ecosystems.',
+    heroStat: '14M+',
+    heroStatLabel: 'Organic Video Views',
+    cadence: '2-Week Rapid Production',
+    idealFor: ['Product Drops', 'Employer Branding', 'Always-On Social'],
+    deliverables: [
+      {
+        title: 'Founder & Product Launch Films',
+        detail: 'Clean, architectural cinema-grade hero films tailored for web, press, and vertical feeds.',
+      },
+      {
+        title: 'Real-Time Cultural Newsroom',
+        detail: 'Fast-turnaround reactive formats built to capture trending conversations with taste.',
+      },
+      {
+        title: 'Modular Campaign Motion Kits',
+        detail: 'Cohesive typography-in-motion reels, teasers, and social carousels built for retention.',
+      },
+      {
+        title: 'Platform-Native Distribution',
+        detail: 'Format optimization across LinkedIn, Instagram, YouTube Shorts, and digital PR embeds.',
+      },
+    ],
+    workflow: [
+      {
+        step: '01',
+        title: 'Visual Hooks',
+        summary: 'Craft thumb-stopping visual concepts and 3-second opening frames engineered for watch time.',
+      },
+      {
+        step: '02',
+        title: 'Studio Production',
+        summary: 'Shoot clean lighting, crisp audio, and motion graphics inside our in-house production desk.',
+      },
+      {
+        step: '03',
+        title: 'Iterative Drops',
+        summary: 'Ship weekly creative cuts guided by live retention curves and audience share signals.',
+      },
+    ],
+    caseProof: {
+      client: 'Kairo Labs',
+      metric: '28 Global Briefings',
+      summary: 'Launched modular product demo films that anchored global press coverage and social shares.',
+    },
+  },
+  'global-press-desk': {
+    headline: 'Front-page authority across IN, UK & global desks.',
+    heroStat: '42B+',
+    heroStatLabel: 'Earned Media Impressions',
+    cadence: 'Ongoing Retainer & Embargoes',
+    idealFor: ['Funding Milestones', 'Global Expansion', 'C-Suite Authority'],
+    deliverables: [
+      {
+        title: 'Tier-1 Journalist Briefings',
+        detail: 'Direct 1:1 coffee chats and embargoed exclusives with business, tech, and culture editors.',
+      },
+      {
+        title: 'Series Funding & IPO Rollouts',
+        detail: 'Precision timing and stakeholder alignment across investor, customer, and press headlines.',
+      },
+      {
+        title: 'Broadcast & Keynote Coaching',
+        detail: 'Hands-on media training preparing founders for live interviews and sharp questions.',
+      },
+      {
+        title: 'Crisis & Reputation Defense',
+        detail: '24/7 senior counsel with calm holding statements and rapid-response playbooks.',
+      },
+    ],
+    workflow: [
+      {
+        step: '01',
+        title: 'Angle Calibration',
+        summary: 'Turn internal milestones into newsroom-worthy stories aligned with live macro trends.',
+      },
+      {
+        step: '02',
+        title: 'Embargo Precision',
+        summary: 'Coordinate exclusives across Mumbai, Bengaluru, and London beat reporters.',
+      },
+      {
+        step: '03',
+        title: 'Compounded Trust',
+        summary: 'Convert one-off announcements into recurring expert commentary and category citations.',
+      },
+    ],
+    caseProof: {
+      client: 'Kestrel Pay',
+      metric: '4.1x Share of Voice',
+      summary: 'Rebuilt B2B payment trust across Tier-1 business publications ahead of national scale-up.',
+    },
+  },
+  experiential: {
+    headline: 'Physical spaces built for headlines and advocacy.',
+    heroStat: '18M+',
+    heroStatLabel: 'Launch Week Reach',
+    cadence: '6-Week Spatial Production',
+    idealFor: ['Luxury Pop-Ups', 'Editorial Previews', 'Flagship Exhibitions'],
+    deliverables: [
+      {
+        title: 'Architectural Pop-Up Design',
+        detail: 'Minimalist spatial storytelling crafted to look extraordinary in press photography.',
+      },
+      {
+        title: 'VIP Editor & Collector Previews',
+        detail: 'Curated guest lists pairing senior journalists, tastemakers, and cultural leaders.',
+      },
+      {
+        title: 'Sensory Brand Installations',
+        detail: 'Custom lighting, tactile material tables, and interactive moments guests share organically.',
+      },
+      {
+        title: 'Press-First Event Capture',
+        detail: 'Instant on-site wire photography and video reels delivered before guests leave the room.',
+      },
+    ],
+    workflow: [
+      {
+        step: '01',
+        title: 'Spatial Concept',
+        summary: 'Translate brand codes into physical architecture, lighting ratios, and flow.',
+      },
+      {
+        step: '02',
+        title: 'Curation & Build',
+        summary: 'Manage fabrication, hospitality, and tailored media invitations end to end.',
+      },
+      {
+        step: '03',
+        title: 'Live Wire Surge',
+        summary: 'Turn one evening offline into days of editorial photo essays and social momentum.',
+      },
+    ],
+    caseProof: {
+      client: 'Solenne Maison',
+      metric: '18M+ Earned Reach',
+      summary: 'Engineered an invitation-only travertine gallery preview covered by Wallpaper* and AD.',
+    },
+  },
+  'growth-intel': {
+    headline: 'Connecting every earned headline to measurable demand.',
+    heroStat: '94%',
+    heroStatLabel: 'Multi-Year Client Retention',
+    cadence: 'Weekly Telemetry & Audits',
+    idealFor: ['CMOs & Growth Leads', 'Competitive Benchmarking', 'ROI Attribution'],
+    deliverables: [
+      {
+        title: 'Share-of-Voice Diagnostics',
+        detail: 'Live comparison of press volume, headline prominence, and sentiment against category peers.',
+      },
+      {
+        title: 'Earned-to-Search Attribution',
+        detail: 'Tracking branded search spikes and direct traffic surges after every major press wave.',
+      },
+      {
+        title: 'Quarterly Narrative Audits',
+        detail: 'Clear evidence-based recommendations showing which angles convert attention into pipeline.',
+      },
+      {
+        title: 'Executive Impact Dashboards',
+        detail: 'Zero vanity metrics—board-ready reporting tying communications to commercial velocity.',
+      },
+    ],
+    workflow: [
+      {
+        step: '01',
+        title: 'Baseline Audit',
+        summary: 'Benchmark existing brand perception, organic search share, and competitor media velocity.',
+      },
+      {
+        step: '02',
+        title: 'Signal Tracking',
+        summary: 'Monitor live sentiment, journalist pickup, and referral demand during campaign sprints.',
+      },
+      {
+        step: '03',
+        title: 'Optimize & Compound',
+        summary: 'Double down on winning stories to turn PR momentum into repeatable pipeline.',
+      },
+    ],
+    caseProof: {
+      client: 'NordGrid Energy',
+      metric: '92% Positive Sentiment',
+      summary: 'Guided policy messaging across 3 regions with weekly sentiment and stakeholder telemetry.',
+    },
+  },
+}
